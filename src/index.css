@@ -4,63 +4,106 @@
 
 @layer base {
   html {
-    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background-color: #f2f2f7;
-    color: #1c1c1e;
+    background-color: #fdfbf7;
+    color: #111111;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Space Grotesk', 'Syne', sans-serif;
   }
 }
 
 @layer utilities {
-  .ios-glass {
-    background: rgba(242, 242, 247, 0.78);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-  }
-
-  .ios-glass-card {
-    background: rgba(255, 255, 255, 0.84);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-  }
-
-  .ios-card {
+  .brutal-card {
     background-color: #ffffff;
-    border-radius: 22px;
-    border: 1px solid rgba(0, 0, 0, 0.06);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    border: 2px solid #111111;
+    box-shadow: 4px 4px 0px #111111;
+    border-radius: 14px;
   }
 
-  .ios-pressable {
-    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease,
-      box-shadow 0.2s ease;
+  .brutal-card-static {
+    background-color: #ffffff;
+    border: 2px solid #111111;
+    box-shadow: 4px 4px 0px #111111;
+    border-radius: 14px;
   }
 
-  .ios-pressable:active {
-    transform: scale(0.97);
+  .brutal-btn {
+    border: 2px solid #111111;
+    box-shadow: 4px 4px 0px #111111;
+    border-radius: 12px;
+    transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.12s cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 0.12s ease;
+  }
+
+  .brutal-btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px #111111;
+  }
+
+  .brutal-btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0px #111111;
+  }
+
+  .brutal-input {
+    border: 2px solid #111111;
+    border-radius: 10px;
+    background-color: #fdfbf7;
+    transition: box-shadow 0.12s ease, background-color 0.12s ease;
+  }
+
+  .brutal-input:focus {
+    outline: none;
+    background-color: #ffffff;
+    box-shadow: 3px 3px 0px #111111;
+  }
+
+  .brutal-sticker {
+    border: 2px solid #111111;
+    box-shadow: 2px 2px 0px #111111;
+    border-radius: 9999px;
   }
 }
 
-/* Subtle iOS-like scrollbars */
+@keyframes brutal-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-brutal-marquee {
+  display: flex;
+  width: max-content;
+  animation: brutal-marquee 26s linear infinite;
+}
+
+.animate-brutal-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Crisp brutalist scrollbars */
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #fdfbf7;
+  border-left: 2px solid #111111;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(60, 60, 67, 0.2);
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(60, 60, 67, 0.35);
+  background: #111111;
 }

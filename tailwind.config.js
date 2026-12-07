@@ -4,16 +4,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        ios: {
-          bg: '#F2F2F7',
-          card: '#FFFFFF',
-          blue: '#007AFF',
-          green: '#34C759',
-          red: '#FF3B30',
-          orange: '#FF9500',
-          indigo: '#5856D6',
-          label: '#1C1C1E',
-          secondary: '#8E8E93',
+        brutal: {
+          cream: '#FDFBF7',
+          ink: '#111111',
+          yellow: '#FFDE59',
+          coral: '#FF5757',
+          mint: '#7ED957',
+          sky: '#7CC6FE',
+          lilac: '#C4B5FD',
         },
         navy: {
           50: '#f0f4f8',
@@ -30,19 +28,13 @@ export default {
         },
       },
       fontFamily: {
-        sans: [
-          '-apple-system',
-          'BlinkMacSystemFont',
-          'Inter',
-          'SF Pro Display',
-          'Segoe UI',
-          'Roboto',
-          'sans-serif',
-        ],
+        display: ['"Space Grotesk"', '"Syne"', 'sans-serif'],
+        sans: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
       },
       boxShadow: {
-        ios: '0 8px 24px rgba(0, 0, 0, 0.04)',
-        'ios-float': '0 12px 32px rgba(0, 0, 0, 0.08)',
+        brutal: '4px 4px 0px #111111',
+        'brutal-sm': '2px 2px 0px #111111',
+        'brutal-lg': '6px 6px 0px #111111',
       },
     },
   },

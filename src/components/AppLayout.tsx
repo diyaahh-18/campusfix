@@ -11,9 +11,8 @@ import {
   LogOut,
   Menu,
   X,
-  Building,
-  Sparkles,
-  Smartphone,
+  Bolt,
+  Home,
 } from 'lucide-react';
 import { useCampusFix } from '../context/CampusFixContext';
 
@@ -91,39 +90,39 @@ export const AppLayout: React.FC<{ title: string; subtitle?: string; children: R
   };
 
   const sidebarContent = (
-    <div className="flex h-full flex-col border-r border-black/[0.06] bg-white text-[#1C1C1E]">
-      <div className="flex items-center justify-between border-b border-black/[0.06] px-5 py-4">
-        <Link to="/" className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-[12px] bg-[#007AFF] text-white shadow-sm">
-            <Building className="h-5 w-5" aria-hidden="true" />
+    <div className="flex h-full flex-col border-r-2 border-[#111111] bg-[#FDFBF7] text-[#111111]">
+      <div className="flex items-center justify-between border-b-2 border-[#111111] bg-[#FFDE59] px-4 py-4">
+        <Link to="/" className="flex items-center gap-2">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg border-2 border-[#111111] bg-white">
+            <Bolt className="h-5 w-5 fill-[#111111]" aria-hidden="true" />
           </div>
           <div>
-            <span className="block text-base font-bold tracking-tight text-[#1C1C1E]">
-              CampusFix
+            <span className="font-display block text-base font-extrabold tracking-tight text-[#111111]">
+              CAMPUSFIX
             </span>
-            <span className="block text-[10px] font-semibold uppercase tracking-widest text-[#007AFF]">
-              iOS 18 Ops Suite
+            <span className="block text-[10px] font-extrabold uppercase tracking-wider text-[#111111]">
+              Smart Triage
             </span>
           </div>
         </Link>
         <button
           type="button"
           onClick={() => setMobileOpen(false)}
-          className="rounded-full p-1.5 text-[#8E8E93] hover:bg-[#F2F2F7] lg:hidden"
+          className="brutal-btn bg-white p-1.5 text-[#111111] lg:hidden"
           aria-label="Close navigation menu"
         >
-          <X className="h-5 w-5" />
+          <X className="h-4 w-4" />
         </button>
       </div>
 
-      <nav aria-label="Primary sidebar" className="flex-1 space-y-1 px-3 py-4">
+      <nav aria-label="Primary sidebar" className="flex-1 space-y-2 px-3 py-4">
         <Link
           to="/"
           onClick={() => setMobileOpen(false)}
-          className="mb-2 flex items-center gap-3 rounded-[14px] bg-[#F2F2F7] px-3 py-2.5 text-sm font-semibold text-[#1C1C1E] hover:bg-black/[0.06]"
+          className="brutal-btn mb-3 flex items-center gap-2.5 bg-white px-3 py-2 text-xs font-extrabold uppercase text-[#111111]"
         >
-          <Smartphone className="h-4 w-4 text-[#007AFF]" aria-hidden="true" />
-          <span>Mobile App View</span>
+          <Home className="h-4 w-4" aria-hidden="true" />
+          <span>Main Stage</span>
         </Link>
 
         {visibleNav.map((item) => {
@@ -134,10 +133,8 @@ export const AppLayout: React.FC<{ title: string; subtitle?: string; children: R
               to={item.to}
               onClick={() => setMobileOpen(false)}
               className={({ isActive }) =>
-                `ios-pressable flex items-center gap-3 rounded-[14px] px-3 py-2.5 text-sm font-medium transition-colors ${
-                  isActive
-                    ? 'bg-[#007AFF] text-white shadow-sm'
-                    : 'text-[#3A3A3C] hover:bg-[#F2F2F7]'
+                `brutal-btn flex items-center gap-2.5 px-3 py-2.5 text-xs font-extrabold uppercase tracking-wide ${
+                  isActive ? 'bg-[#FFDE59] text-[#111111]' : 'bg-white text-[#111111]'
                 }`
               }
             >
@@ -148,18 +145,20 @@ export const AppLayout: React.FC<{ title: string; subtitle?: string; children: R
         })}
       </nav>
 
-      <div className="border-t border-black/[0.06] p-4">
+      <div className="border-t-2 border-[#111111] p-4">
         {currentUser ? (
-          <div className="rounded-[18px] border border-black/[0.06] bg-[#F2F2F7] p-3">
-            <p className="truncate text-sm font-semibold text-[#1C1C1E]">{currentUser.name}</p>
-            <p className="truncate text-xs text-[#8E8E93]">
+          <div className="brutal-card-static bg-white p-3">
+            <p className="truncate font-display text-sm font-extrabold text-[#111111]">
+              {currentUser.name}
+            </p>
+            <p className="truncate text-xs font-medium text-[#444444]">
               {currentUser.department ?? currentUser.designation ?? currentUser.role}
             </p>
             <div className="mt-3 flex items-center gap-2">
               <button
                 type="button"
                 onClick={handleSwitchDemo}
-                className="ios-pressable flex-1 rounded-[12px] bg-[#007AFF]/12 px-2.5 py-1.5 text-xs font-semibold text-[#007AFF] hover:bg-[#007AFF]/20"
+                className="brutal-btn flex-1 bg-[#7ED957] px-2.5 py-1.5 text-xs font-extrabold uppercase text-[#111111]"
               >
                 Switch Role
               </button>
@@ -168,7 +167,7 @@ export const AppLayout: React.FC<{ title: string; subtitle?: string; children: R
                 onClick={handleLogout}
                 title="Sign out"
                 aria-label="Sign out"
-                className="ios-pressable rounded-[12px] p-1.5 text-[#8E8E93] hover:bg-white hover:text-[#FF3B30]"
+                className="brutal-btn bg-[#FF5757] p-1.5 text-white"
               >
                 <LogOut className="h-4 w-4" />
               </button>
@@ -177,7 +176,7 @@ export const AppLayout: React.FC<{ title: string; subtitle?: string; children: R
         ) : (
           <Link
             to="/login"
-            className="ios-pressable block w-full rounded-[14px] bg-[#007AFF] px-3 py-2 text-center text-sm font-semibold text-white hover:bg-[#0066D6]"
+            className="brutal-btn block w-full bg-[#FFDE59] px-3 py-2 text-center text-xs font-extrabold uppercase text-[#111111]"
           >
             Select Demo Role
           </Link>
@@ -187,59 +186,51 @@ export const AppLayout: React.FC<{ title: string; subtitle?: string; children: R
   );
 
   return (
-    <div className="min-h-screen bg-[#F2F2F7] lg:flex">
-      {/* Desktop Sidebar */}
+    <div className="min-h-screen bg-[#FDFBF7] lg:flex">
       <aside className="hidden w-64 shrink-0 lg:block">{sidebarContent}</aside>
 
-      {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div
-            className="fixed inset-0 bg-black/30 backdrop-blur-xs"
-            onClick={() => setMobileOpen(false)}
-          />
+          <div className="fixed inset-0 bg-black/40" onClick={() => setMobileOpen(false)} />
           <aside className="relative z-10 w-64 max-w-[80vw]">{sidebarContent}</aside>
         </div>
       )}
 
-      {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Frosted-Glass Top Bar */}
-        <header className="ios-glass sticky top-0 z-30 border-b border-black/[0.06]">
+        <header className="sticky top-0 z-30 border-b-2 border-[#111111] bg-[#FDFBF7]">
           <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => setMobileOpen(true)}
-                className="ios-pressable rounded-[12px] border border-black/[0.08] bg-white p-2 text-[#1C1C1E] lg:hidden"
+                className="brutal-btn bg-white p-2 text-[#111111] lg:hidden"
                 aria-label="Open navigation menu"
               >
                 <Menu className="h-5 w-5" />
               </button>
               <div>
-                <h1 className="text-xl font-bold tracking-[-0.02em] text-[#1C1C1E] sm:text-2xl">
+                <h1 className="font-display text-xl font-extrabold uppercase tracking-tight text-[#111111] sm:text-2xl">
                   {title}
                 </h1>
-                {subtitle && <p className="text-xs text-[#8E8E93] sm:text-sm">{subtitle}</p>}
+                {subtitle && <p className="text-xs font-medium text-[#444444] sm:text-sm">{subtitle}</p>}
               </div>
             </div>
 
             <div className="flex items-center gap-2.5">
               {isDemoMode && (
-                <span className="hidden items-center gap-1.5 rounded-full bg-[#34C759]/15 px-3 py-1 text-xs font-semibold text-[#248A3D] sm:inline-flex">
-                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                  Demo Live
+                <span className="hidden rounded-full border-2 border-[#111111] bg-[#7ED957] px-3 py-1 text-[11px] font-extrabold uppercase text-[#111111] sm:inline-block">
+                  Demo Mode
                 </span>
               )}
               <Link
                 to="/login"
-                className="ios-pressable rounded-full border border-black/[0.08] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1C1C1E] hover:bg-[#F9F9FB]"
+                className="brutal-btn bg-white px-3 py-1.5 text-xs font-extrabold uppercase text-[#111111]"
               >
-                {currentUser ? `${currentUser.role.toUpperCase()}` : 'Demo Sign In'}
+                {currentUser ? `${currentUser.role}` : 'Demo Sign In'}
               </Link>
               <Link
                 to="/report"
-                className="ios-pressable inline-flex items-center gap-1.5 rounded-[14px] bg-[#007AFF] px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-[#0066D6]"
+                className="brutal-btn inline-flex items-center gap-1.5 bg-[#FF5757] px-3.5 py-1.5 text-xs font-extrabold uppercase text-white"
               >
                 <PlusCircle className="h-3.5 w-3.5" aria-hidden="true" />
                 Report Issue

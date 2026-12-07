@@ -37,7 +37,7 @@ export const PriorityBreakdownCard: React.FC<PriorityBreakdownCardProps> = ({
   compact = false,
 }) => {
   return (
-    <div className="ios-card p-5">
+    <div className="brutal-card-static p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
         <div className="flex items-center gap-2.5">
           <div className="rounded-lg bg-indigo-50 p-2 text-indigo-600">
