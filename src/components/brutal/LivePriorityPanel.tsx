@@ -159,7 +159,7 @@ export const LivePriorityPanel: React.FC<LivePriorityPanelProps> = ({
           <div className="flex items-center gap-2.5">
             <Flame className="h-5 w-5 text-[#FFDE59]" aria-hidden="true" />
             <span className="text-xs font-bold">
-              Ready for live pitch — hit &ldquo;Run Triage &amp; Submit&rdquo; to persist!
+              Ready for live triage — hit &ldquo;Run Triage &amp; Submit&rdquo; to log and route!
             </span>
           </div>
         </div>

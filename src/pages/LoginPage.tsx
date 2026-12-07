@@ -342,7 +342,7 @@ export const LoginPage: React.FC = () => {
             </form>
           </section>
 
-          {/* RIGHT: Role Access Info + Quick Evaluator Accounts */}
+          {/* RIGHT: Role Access Info + Quick Workspace Accounts */}
           <aside className="space-y-5 lg:col-span-5">
             <div className="brutal-card-static bg-[#FFDE59] p-5">
               <div className="flex items-center gap-2">
@@ -361,12 +361,12 @@ export const LoginPage: React.FC = () => {
               <div className="flex items-center gap-2 border-b-2 border-[#111111] pb-2.5">
                 <ShieldCheck className="h-4 w-4" />
                 <h2 className="font-display text-sm font-extrabold uppercase">
-                  1-Click Evaluator Personas
+                  Quick Workspace Accounts
                 </h2>
               </div>
               <p className="mt-2 text-[11px] font-medium text-[#555555]">
-                Optional shortcuts for hackathon evaluators to inspect role permissions without
-                creating an account:
+                Optional 1-click workspace accounts to preview Student, Faculty, Staff, or Admin
+                views immediately:
               </p>
               <div className="mt-3 max-h-72 space-y-2 overflow-y-auto pr-1">
                 {DEMO_USERS.map((u) => (

@@ -30,7 +30,7 @@ const IMPACT_MAP: Record<UrgencyLevel, OperationalImpactLevel> = {
   Immediate: 'Severe',
 };
 
-const PITCH_PRESETS: Array<{
+const QUICK_TEMPLATES: Array<{
   label: string;
   title: string;
   category: IssueCategory;
@@ -82,14 +82,14 @@ const PITCH_PRESETS: Array<{
 export const BrutalSplitStage: React.FC = () => {
   const { issues, submitIssue } = useCampusFix();
 
-  const [title, setTitle] = useState(PITCH_PRESETS[0].title);
-  const [category, setCategory] = useState<IssueCategory>(PITCH_PRESETS[0].category);
-  const [location, setLocation] = useState(PITCH_PRESETS[0].location);
-  const [description, setDescription] = useState(PITCH_PRESETS[0].description);
-  const [urgency, setUrgency] = useState<UrgencyLevel>(PITCH_PRESETS[0].urgency);
-  const [peopleAffected, setPeopleAffected] = useState(PITCH_PRESETS[0].people);
-  const [recurrence, setRecurrence] = useState<RecurrenceLevel>(PITCH_PRESETS[0].recurrence);
-  const [safetyThreat, setSafetyThreat] = useState(PITCH_PRESETS[0].safety);
+  const [title, setTitle] = useState(QUICK_TEMPLATES[0].title);
+  const [category, setCategory] = useState<IssueCategory>(QUICK_TEMPLATES[0].category);
+  const [location, setLocation] = useState(QUICK_TEMPLATES[0].location);
+  const [description, setDescription] = useState(QUICK_TEMPLATES[0].description);
+  const [urgency, setUrgency] = useState<UrgencyLevel>(QUICK_TEMPLATES[0].urgency);
+  const [peopleAffected, setPeopleAffected] = useState(QUICK_TEMPLATES[0].people);
+  const [recurrence, setRecurrence] = useState<RecurrenceLevel>(QUICK_TEMPLATES[0].recurrence);
+  const [safetyThreat, setSafetyThreat] = useState(QUICK_TEMPLATES[0].safety);
 
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -131,7 +131,7 @@ export const BrutalSplitStage: React.FC = () => {
     duplicates.length,
   ]);
 
-  const applyPreset = (preset: (typeof PITCH_PRESETS)[number]) => {
+  const applyTemplate = (preset: (typeof QUICK_TEMPLATES)[number]) => {
     setTitle(preset.title);
     setCategory(preset.category);
     setLocation(preset.location);
@@ -203,13 +203,13 @@ export const BrutalSplitStage: React.FC = () => {
 
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-bold uppercase tracking-wider text-[#111111]">
-            Pitch Presets:
+            Quick Templates:
           </span>
-          {PITCH_PRESETS.map((preset) => (
+          {QUICK_TEMPLATES.map((preset) => (
             <button
               key={preset.label}
               type="button"
-              onClick={() => applyPreset(preset)}
+              onClick={() => applyTemplate(preset)}
               className="brutal-btn bg-white px-3 py-1.5 text-xs font-bold text-[#111111]"
             >
               {preset.label}

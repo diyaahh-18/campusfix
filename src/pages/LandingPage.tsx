@@ -12,7 +12,7 @@ export const LandingPage: React.FC = () => {
         <BrutalCardDeck />
       </main>
       <footer className="border-t-2 border-[#111111] bg-[#FFDE59] px-4 py-5 text-center text-xs font-extrabold uppercase tracking-wider text-[#111111]">
-        CAMPUSFIX · INTELLIGENT CAMPUS ISSUE REPORTING &amp; RESOLUTION · HACK2SKILL (H2S)
+        CAMPUSFIX · INTELLIGENT CAMPUS OPERATIONS &amp; ISSUE RESOLUTION PLATFORM
       </footer>
     </div>
   );

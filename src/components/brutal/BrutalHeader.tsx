@@ -40,7 +40,7 @@ export const BrutalHeader: React.FC = () => {
               </span>
             </Link>
             <span className="hidden rounded-full border-2 border-[#111111] bg-[#7ED957] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-[#111111] md:inline-block">
-              H2S · Campus Ops
+              Smart Campus Ops
             </span>
           </div>
 

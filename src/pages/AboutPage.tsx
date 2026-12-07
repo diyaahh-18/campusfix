@@ -33,7 +33,7 @@ export const AboutPage: React.FC = () => {
         <section className="brutal-card-static relative overflow-hidden bg-white p-6 sm:p-10">
           <div className="brutal-sticker mb-4 inline-flex items-center gap-2 bg-[#FFDE59] px-3.5 py-1 text-xs font-extrabold uppercase">
             <Sparkles className="h-3.5 w-3.5" />
-            About CampusFix · Hack2skill Campus Vertical
+            About CampusFix · Intelligent Campus Operations
           </div>
           <h1 className="font-display max-w-3xl text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
             BUILT TO STOP{' '}
@@ -227,7 +227,7 @@ export const AboutPage: React.FC = () => {
           </div>
         </section>
 
-        {/* Builder / Hackathon Info */}
+        {/* Platform Architecture & Founder Info */}
         <section className="brutal-card-static flex flex-wrap items-center justify-between gap-4 bg-[#111111] p-6 text-white">
           <div className="flex items-start gap-3">
             <div className="rounded-[10px] border-2 border-white bg-[#FFDE59] p-2.5 text-[#111111]">
@@ -235,11 +235,11 @@ export const AboutPage: React.FC = () => {
             </div>
             <div>
               <p className="font-display text-base font-extrabold uppercase text-[#FFDE59]">
-                Hack2skill (H2S) · Campus Vertical Submission
+                CampusFix · Built for Modern Campuses &amp; Universities
               </p>
               <p className="mt-1 text-xs font-medium text-white/85">
-                Developed by <strong>Diya Kanabar</strong> (`diyaahh-18`) · React, TypeScript,
-                Tailwind CSS, Recharts, Vitest &amp; Supabase-ready PostgreSQL architecture.
+                Created by <strong>Diya Kanabar</strong> · Powered by React, TypeScript, Tailwind
+                CSS, Recharts, and Supabase-ready PostgreSQL architecture.
               </p>
             </div>
           </div>

@@ -1,8 +1,7 @@
 # CampusFix — Intelligent Campus Issue Reporting & Resolution System
 
 **Tagline:** *Report. Prioritize. Resolve. Improve.*  
-**Hackathon:** Hack2skill (H2S) — Campus & Industries | Build Smarter Ecosystems  
-**Selected Vertical:** Campus
+**Category:** Intelligent Campus Operations & Facility Management SaaS
 
 ---
 
@@ -30,7 +29,7 @@ src/
 │   ├── issue/          # IssueConfirmationCard, IssueActionPanels (role-gated actions with loading states)
 │   ├── ErrorBoundary.tsx
 │   ├── AppLayout.tsx, IssueFiltersBar.tsx, IssueTimeline.tsx, IssuesTable.tsx, PriorityBreakdownCard.tsx
-├── constants/          # Categories, buildings, department SLA targets, scoring weights, evaluator accounts
+├── constants/          # Categories, buildings, department SLA targets, scoring weights, workspace accounts
 ├── context/            # CampusFixContext (session + issue state + async actions)
 ├── data/               # Deterministic 18-complaint seed dataset computed via calculatePriority()
 ├── engine/
@@ -89,7 +88,7 @@ Priority Score = (Safety × 0.35) + (People Affected × 0.20) + (Urgency × 0.20
 ### Local Setup
 ```bash
 git clone <YOUR_PUBLIC_GITHUB_REPO_URL>
-cd h2s
+cd campusfix
 npm install
 cp .env.example .env
 npm run dev
