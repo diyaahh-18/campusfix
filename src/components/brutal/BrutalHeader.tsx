@@ -79,13 +79,13 @@ export const BrutalHeader: React.FC = () => {
             </Link>
           </nav>
 
-          {/* High-Contrast CTA & Persona */}
+          {/* High-Contrast CTA & Account */}
           <div className="flex items-center gap-2.5">
             <Link
               to="/login"
               className="brutal-btn bg-white px-3 py-2 text-xs font-bold uppercase tracking-wide text-[#111111]"
             >
-              {currentUser ? `Role: ${currentUser.role}` : 'Demo Roles'}
+              {currentUser ? `${currentUser.name.split(' ')[0]} · ${currentUser.role}` : 'Sign In'}
             </Link>
             <Link
               to="/report"

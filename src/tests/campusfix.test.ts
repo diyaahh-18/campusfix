@@ -19,6 +19,7 @@ import {
   updateIssueStatusRecord,
   ValidationError,
 } from '../services/dataService';
+import { signInWithEmail, signOutUser, signUpWithEmail } from '../services/authService';
 import { IssueFilters } from '../types/campusfix';
 
 const student = DEMO_USERS.find((u) => u.role === 'student')!;
@@ -336,5 +337,27 @@ describe('Filtering & Analytics Engine', () => {
       admin
     );
     expect(afterOverride.issues.find((i) => i.id === createdIssue.id)!.priorityLevel).toBe('High');
+  });
+
+  it('registers, signs in, rejects wrong password, and signs out cleanly', async () => {
+    const res = await signUpWithEmail({
+      name: 'Diya Kanabar',
+      email: 'diya@campus.edu',
+      password: 'Password123!',
+      role: 'student',
+      designation: 'B.Tech CSE',
+    });
+    expect(res.user).not.toBeNull();
+    expect(res.user?.email).toBe('diya@campus.edu');
+
+    await signOutUser();
+
+    await expect(signInWithEmail('diya@campus.edu', 'WrongPass')).rejects.toThrow(
+      /Incorrect password/
+    );
+
+    const signedIn = await signInWithEmail('diya@campus.edu', 'Password123!');
+    expect(signedIn.name).toBe('Diya Kanabar');
+    expect(signedIn.role).toBe('student');
   });
 });

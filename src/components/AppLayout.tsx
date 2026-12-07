@@ -178,7 +178,7 @@ export const AppLayout: React.FC<{ title: string; subtitle?: string; children: R
             to="/login"
             className="brutal-btn block w-full bg-[#FFDE59] px-3 py-2 text-center text-xs font-extrabold uppercase text-[#111111]"
           >
-            Select Demo Role
+            Sign In / Register
           </Link>
         )}
       </div>
@@ -217,16 +217,20 @@ export const AppLayout: React.FC<{ title: string; subtitle?: string; children: R
             </div>
 
             <div className="flex items-center gap-2.5">
-              {isDemoMode && (
+              {isDemoMode ? (
+                <span className="hidden rounded-full border-2 border-[#111111] bg-[#FFDE59] px-3 py-1 text-[11px] font-extrabold uppercase text-[#111111] sm:inline-block">
+                  Local Storage
+                </span>
+              ) : (
                 <span className="hidden rounded-full border-2 border-[#111111] bg-[#7ED957] px-3 py-1 text-[11px] font-extrabold uppercase text-[#111111] sm:inline-block">
-                  Demo Mode
+                  Supabase Live
                 </span>
               )}
               <Link
                 to="/login"
                 className="brutal-btn bg-white px-3 py-1.5 text-xs font-extrabold uppercase text-[#111111]"
               >
-                {currentUser ? `${currentUser.role}` : 'Demo Sign In'}
+                {currentUser ? `${currentUser.name.split(' ')[0]} (${currentUser.role})` : 'Sign In'}
               </Link>
               <Link
                 to="/report"

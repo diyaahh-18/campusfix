@@ -1,10 +1,16 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { DEMO_USERS } from '../constants/campus';
 import {
+  restoreAuthSession,
+  signInWithEmail,
+  signOutUser,
+  signUpWithEmail,
+  SignUpParams,
+} from '../services/authService';
+import {
   assignIssueRecord,
   createIssueRecord,
   isSupabaseConfigured,
-  loadSavedUser,
   loadStore,
   overrideIssuePriorityRecord,
   PersistedStore,
@@ -28,8 +34,13 @@ interface CampusFixContextValue {
   updates: IssueUpdate[];
   isLoading: boolean;
   isDemoMode: boolean;
+  signIn: (email: string, password: string) => Promise<User>;
+  signUp: (params: SignUpParams) => Promise<{
+    user: User | null;
+    requiresEmailConfirmation: boolean;
+  }>;
   loginAsUser: (userId: string) => void;
-  logout: () => void;
+  logout: () => Promise<void>;
   submitIssue: (input: NewIssueInput) => Promise<Issue>;
   updateIssueStatus: (issueId: string, status: IssueStatus, note: string) => Promise<void>;
   assignIssue: (
@@ -51,11 +62,33 @@ export const CampusFixProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const isDemoMode = !isSupabaseConfigured();
 
   useEffect(() => {
-    const loadedStore = loadStore();
-    const savedUser = loadSavedUser();
-    setStore(loadedStore);
-    setCurrentUser(savedUser);
-    setIsLoading(false);
+    let active = true;
+    const init = async () => {
+      const loadedStore = loadStore();
+      const restoredUser = await restoreAuthSession();
+      if (!active) return;
+      setStore(loadedStore);
+      setCurrentUser(restoredUser);
+      setIsLoading(false);
+    };
+    init();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const signIn = useCallback(async (email: string, password: string) => {
+    const user = await signInWithEmail(email, password);
+    setCurrentUser(user);
+    return user;
+  }, []);
+
+  const signUp = useCallback(async (params: SignUpParams) => {
+    const result = await signUpWithEmail(params);
+    if (result.user) {
+      setCurrentUser(result.user);
+    }
+    return result;
   }, []);
 
   const loginAsUser = useCallback((userId: string) => {
@@ -64,9 +97,9 @@ export const CampusFixProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     saveCurrentUser(found);
   }, []);
 
-  const logout = useCallback(() => {
+  const logout = useCallback(async () => {
+    await signOutUser();
     setCurrentUser(null);
-    saveCurrentUser(null);
   }, []);
 
   const submitIssue = useCallback(
@@ -81,7 +114,7 @@ export const CampusFixProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
   const updateIssueStatus = useCallback(
     async (issueId: string, status: IssueStatus, note: string) => {
-      if (!currentUser) throw new Error('Please select a demo account first.');
+      if (!currentUser) throw new Error('Please sign in first to update complaint status.');
       const nextStore = updateIssueStatusRecord(store, issueId, status, note, currentUser);
       setStore(nextStore);
     },
@@ -95,7 +128,7 @@ export const CampusFixProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       staffId: string | undefined,
       note: string
     ) => {
-      if (!currentUser) throw new Error('Please select a demo account first.');
+      if (!currentUser) throw new Error('Please sign in as an Administrator first.');
       const nextStore = assignIssueRecord(store, issueId, department, staffId, note, currentUser);
       setStore(nextStore);
     },
@@ -104,8 +137,14 @@ export const CampusFixProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
   const overridePriority = useCallback(
     async (issueId: string, level: PriorityLevel, justification: string) => {
-      if (!currentUser) throw new Error('Please select a demo account first.');
-      const nextStore = overrideIssuePriorityRecord(store, issueId, level, justification, currentUser);
+      if (!currentUser) throw new Error('Please sign in as an Administrator first.');
+      const nextStore = overrideIssuePriorityRecord(
+        store,
+        issueId,
+        level,
+        justification,
+        currentUser
+      );
       setStore(nextStore);
     },
     [currentUser, store]
@@ -124,6 +163,8 @@ export const CampusFixProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         updates: store.updates,
         isLoading,
         isDemoMode,
+        signIn,
+        signUp,
         loginAsUser,
         logout,
         submitIssue,
