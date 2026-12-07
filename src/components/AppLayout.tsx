@@ -142,8 +142,7 @@ export const AppLayout: React.FC<{ title: string; subtitle?: string; children: R
               to={item.to}
               onClick={() => setMobileOpen(false)}
               className={({ isActive }) =>
-                `brutal-btn flex items-center gap-2.5 px-3 py-2.5 text-xs font-extrabold uppercase tracking-wide ${
-                  isActive ? 'bg-[#FFDE59] text-[#111111]' : 'bg-white text-[#111111]'
+                `brutal-btn flex items-center gap-2.5 px-3 py-2.5 text-xs font-extrabold uppercase tracking-wide ${isActive ? 'bg-[#FFDE59] text-[#111111]' : 'bg-white text-[#111111]'
                 }`
               }
             >

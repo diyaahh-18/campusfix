@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Bolt,
   CheckCircle2,
-  Database,
   Eye,
   EyeOff,
   Lock,
@@ -30,7 +29,7 @@ function getLandingRouteForRole(role: User['role']): string {
 }
 
 export const LoginPage: React.FC = () => {
-  const { currentUser, isDemoMode, signIn, signUp, loginAsUser, logout } = useCampusFix();
+  const { currentUser, signIn, signUp, loginAsUser, logout } = useCampusFix();
   const navigate = useNavigate();
 
   const [authTab, setAuthTab] = useState<'signin' | 'signup'>('signin');
@@ -118,17 +117,11 @@ export const LoginPage: React.FC = () => {
                   {authTab === 'signin' ? 'Sign In to CampusFix' : 'Create Your Account'}
                 </h1>
                 <p className="mt-1 text-xs font-medium text-[#444444]">
-                  {isDemoMode
-                    ? 'Local Account Auth active (configure VITE_SUPABASE_URL & ANON_KEY for cloud Supabase Auth)'
-                    : 'Connected to Supabase Authentication'}
+                  Access your Student, Faculty, Maintenance Staff, or Admin workspace.
                 </p>
               </div>
-              <span
-                className={`brutal-sticker px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${
-                  isDemoMode ? 'bg-[#FFDE59]' : 'bg-[#7ED957]'
-                }`}
-              >
-                {isDemoMode ? 'Local Auth' : 'Supabase Auth'}
+              <span className="brutal-sticker bg-[#7ED957] px-2.5 py-0.5 text-[10px] font-extrabold uppercase">
+                Campus Portal
               </span>
             </div>
 
@@ -349,19 +342,18 @@ export const LoginPage: React.FC = () => {
             </form>
           </section>
 
-          {/* RIGHT: Cloud Auth Status + Optional Quick Judge Accounts */}
+          {/* RIGHT: Role Access Info + Quick Evaluator Accounts */}
           <aside className="space-y-5 lg:col-span-5">
             <div className="brutal-card-static bg-[#FFDE59] p-5">
               <div className="flex items-center gap-2">
-                <Database className="h-5 w-5" />
+                <ShieldCheck className="h-5 w-5" />
                 <h2 className="font-display text-base font-extrabold uppercase">
-                  How Real Auth Works
+                  Role-Based Campus Access
                 </h2>
               </div>
               <p className="mt-2 text-xs font-medium leading-relaxed text-[#111111]">
-                {isDemoMode
-                  ? 'Accounts you register here work immediately using hashed passwords in browser storage. To enable multi-device cloud authentication, add your Supabase project keys to .env (VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY).'
-                  : 'Supabase Auth is active! Accounts are authenticated against your live Supabase project with Row Level Security.'}
+                Sign in or create an account to report issues, manage department repair queues, or
+                oversee campus-wide operations and analytics.
               </p>
             </div>
 
