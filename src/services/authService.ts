@@ -2,6 +2,7 @@ import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { DEMO_USERS } from '../constants/campus';
 import { DepartmentName, User, UserRole } from '../types/campusfix';
 import { sanitizeText } from '../utils/formatters';
+import { withTimeout } from '../utils/async';
 import { isSupabaseConfigured, loadSavedUser, saveCurrentUser } from './dataService';
 
 const LOCAL_ACCOUNTS_KEY = 'campusfix_accounts_v1';
@@ -109,18 +110,22 @@ export async function signUpWithEmail(params: SignUpParams): Promise<{
 
   const supabase = getSupabaseClient();
   if (supabase) {
-    const { data, error } = await supabase.auth.signUp({
-      email: cleanEmail,
-      password: params.password,
-      options: {
-        data: {
-          name: cleanName,
-          role: params.role,
-          department: params.role === 'staff' ? params.department : undefined,
-          designation: cleanDesignation,
+    const { data, error } = await withTimeout(
+      supabase.auth.signUp({
+        email: cleanEmail,
+        password: params.password,
+        options: {
+          data: {
+            name: cleanName,
+            role: params.role,
+            department: params.role === 'staff' ? params.department : undefined,
+            designation: cleanDesignation,
+          },
         },
-      },
-    });
+      }),
+      10000,
+      'Sign-up timed out. Please check your internet connection and try again.'
+    );
     if (error) throw new Error(error.message);
     if (!data.user) throw new Error('Account creation failed.');
 
@@ -184,10 +189,14 @@ export async function signInWithEmail(email: string, password: string): Promise<
 
   const supabase = getSupabaseClient();
   if (supabase) {
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email: cleanEmail,
-      password,
-    });
+    const { data, error } = await withTimeout(
+      supabase.auth.signInWithPassword({
+        email: cleanEmail,
+        password,
+      }),
+      10000,
+      'Sign-in timed out. Please check your internet connection and try again.'
+    );
     if (error) throw new Error(error.message);
     if (!data.user) throw new Error('Sign-in failed.');
 
@@ -231,23 +240,27 @@ export async function signInWithEmail(email: string, password: string): Promise<
 export async function restoreAuthSession(): Promise<User | null> {
   const supabase = getSupabaseClient();
   if (supabase) {
-    const { data } = await supabase.auth.getSession();
-    if (data.session?.user) {
-      const authUser = data.session.user;
-      const meta = authUser.user_metadata as Partial<User> | undefined;
-      const restored: User = {
-        id: authUser.id,
-        name: meta?.name ?? authUser.email?.split('@')[0] ?? 'User',
-        email: authUser.email ?? '',
-        role: meta?.role ?? 'student',
-        department: meta?.department,
-        designation: meta?.designation,
-        createdAt: authUser.created_at ?? new Date().toISOString(),
-      };
-      saveCurrentUser(restored);
-      return restored;
+    try {
+      const { data } = await withTimeout(supabase.auth.getSession(), 8000);
+      if (data.session?.user) {
+        const authUser = data.session.user;
+        const meta = authUser.user_metadata as Partial<User> | undefined;
+        const restored: User = {
+          id: authUser.id,
+          name: meta?.name ?? authUser.email?.split('@')[0] ?? 'User',
+          email: authUser.email ?? '',
+          role: meta?.role ?? 'student',
+          department: meta?.department,
+          designation: meta?.designation,
+          createdAt: authUser.created_at ?? new Date().toISOString(),
+        };
+        saveCurrentUser(restored);
+        return restored;
+      }
+      return null;
+    } catch {
+      return loadSavedUser();
     }
-    return null;
   }
 
   return loadSavedUser();
@@ -256,7 +269,7 @@ export async function restoreAuthSession(): Promise<User | null> {
 export async function signOutUser(): Promise<void> {
   const supabase = getSupabaseClient();
   if (supabase) {
-    await supabase.auth.signOut();
+    await withTimeout(supabase.auth.signOut(), 6000).catch(() => undefined);
   }
   saveCurrentUser(null);
 }

@@ -20,6 +20,8 @@ import {
   ValidationError,
 } from '../services/dataService';
 import { signInWithEmail, signOutUser, signUpWithEmail } from '../services/authService';
+import { TimeoutError, withTimeout } from '../utils/async';
+import { isSafeImageUrl, sanitizeText } from '../utils/formatters';
 import { IssueFilters } from '../types/campusfix';
 
 const student = DEMO_USERS.find((u) => u.role === 'student')!;
@@ -359,5 +361,122 @@ describe('Filtering & Analytics Engine', () => {
     const signedIn = await signInWithEmail('diya@campus.edu', 'Password123!');
     expect(signedIn.name).toBe('Diya Kanabar');
     expect(signedIn.role).toBe('student');
+  });
+});
+
+describe('Security, Edge Cases & Async Resilience', () => {
+  it('sanitizes HTML tags, control chars, and javascript: URIs', () => {
+    expect(sanitizeText('<script>alert(1)</script>Broken fan')).toBe('scriptalert(1)/scriptBroken fan');
+    expect(sanitizeText('javascript:alert(1)')).toBe('alert(1)');
+    expect(sanitizeText('  Normal\u0000Text  ')).toBe('NormalText');
+
+    expect(isSafeImageUrl('javascript:alert(1)')).toBe(false);
+    expect(isSafeImageUrl('data:text/html;base64,PGgxPg==')).toBe(false);
+    expect(isSafeImageUrl('data:image/png;base64,iVBORw0KGgo=')).toBe(true);
+    expect(isSafeImageUrl('https://cdn.example.com/photo.jpg')).toBe(true);
+  });
+
+  it('rejects oversized attachments, unsafe attachment URLs, and invalid peopleAffected', () => {
+    const seed = buildSeedData();
+
+    expect(() =>
+      createIssueRecord(
+        seed,
+        {
+          title: 'Valid electrical issue',
+          description: 'Detailed description of broken outlet in classroom.',
+          category: 'Electrical',
+          location: 'Academic Block A',
+          severity: 'Moderate',
+          urgency: 'Medium',
+          peopleAffected: 0,
+          operationalImpact: 'Moderate',
+          recurrence: 'First Occurrence',
+          immediateSafetyThreat: false,
+        },
+        student
+      )
+    ).toThrow(ValidationError);
+
+    expect(() =>
+      createIssueRecord(
+        seed,
+        {
+          title: 'Valid electrical issue',
+          description: 'Detailed description of broken outlet in classroom.',
+          category: 'Electrical',
+          location: 'Academic Block A',
+          severity: 'Moderate',
+          urgency: 'Medium',
+          peopleAffected: 10,
+          operationalImpact: 'Moderate',
+          recurrence: 'First Occurrence',
+          immediateSafetyThreat: false,
+          attachment: {
+            fileUrl: 'javascript:alert(1)',
+            fileName: 'xss.png',
+            fileType: 'image/png',
+            fileSize: 1024,
+          },
+        },
+        student
+      )
+    ).toThrow(ValidationError);
+
+    expect(() =>
+      createIssueRecord(
+        seed,
+        {
+          title: 'Valid electrical issue',
+          description: 'Detailed description of broken outlet in classroom.',
+          category: 'Electrical',
+          location: 'Academic Block A',
+          severity: 'Moderate',
+          urgency: 'Medium',
+          peopleAffected: 10,
+          operationalImpact: 'Moderate',
+          recurrence: 'First Occurrence',
+          immediateSafetyThreat: false,
+          attachment: {
+            fileUrl: 'data:image/png;base64,iVBORw0KGgo=',
+            fileName: 'huge.png',
+            fileType: 'image/png',
+            fileSize: 2 * 1024 * 1024 + 1,
+          },
+        },
+        student
+      )
+    ).toThrow(ValidationError);
+  });
+
+  it('recovers gracefully from corrupted localStorage JSON', () => {
+    const mockStorage = {
+      getItem: (key: string) =>
+        key === 'campusfix_issues_v1' ? '{bad json' : key === 'campusfix_seed_version_v1' ? '2026-12-v1' : '[]',
+      setItem: () => undefined,
+      removeItem: () => undefined,
+    };
+    Object.defineProperty(globalThis, 'window', {
+      value: { localStorage: mockStorage },
+      configurable: true,
+    });
+
+    const recovered = loadStore();
+    expect(recovered.issues.length).toBe(18);
+  });
+
+  it('returns empty duplicate list for blank inputs and handles API timeouts', async () => {
+    const { issues } = buildSeedData();
+    expect(
+      detectPotentialDuplicates(
+        { title: '   ', description: '', category: 'Electrical', location: 'Academic Block A' },
+        issues
+      )
+    ).toEqual([]);
+
+    await expect(withTimeout(Promise.resolve('ok'), 200)).resolves.toBe('ok');
+
+    const neverResolves = new Promise<string>(() => undefined);
+    await expect(withTimeout(neverResolves, 30, 'Timed out test')).rejects.toThrow(TimeoutError);
   });
 });

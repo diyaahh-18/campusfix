@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   CheckCircle2,
@@ -31,6 +31,16 @@ export const StaffDashboardPage: React.FC = () => {
   const [quickStatus, setQuickStatus] = useState<IssueStatus>('In Progress');
   const [quickNote, setQuickNote] = useState('');
   const [quickFeedback, setQuickFeedback] = useState<string | null>(null);
+  const [isUpdating, setIsUpdating] = useState(false);
+
+  useEffect(() => {
+    if (!quickIssue) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setQuickIssue(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [quickIssue]);
 
   const deptIssues = useMemo(() => {
     return issues
@@ -48,14 +58,17 @@ export const StaffDashboardPage: React.FC = () => {
 
   const handleQuickUpdate = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!quickIssue) return;
+    if (!quickIssue || isUpdating) return;
     setQuickFeedback(null);
+    setIsUpdating(true);
     try {
       await updateIssueStatus(quickIssue.id, quickStatus, quickNote);
       setQuickNote('');
       setQuickIssue(null);
     } catch (err) {
       setQuickFeedback(err instanceof Error ? err.message : 'Unable to update issue.');
+    } finally {
+      setIsUpdating(false);
     }
   };
 
@@ -187,36 +200,45 @@ export const StaffDashboardPage: React.FC = () => {
 
         {/* Quick Update Modal */}
         {quickIssue && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="quick-modal-title"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          >
             <form
               onSubmit={handleQuickUpdate}
-              className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl space-y-4"
+              className="brutal-card-static w-full max-w-md space-y-4 bg-white p-6"
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <span className="font-mono text-xs font-bold text-indigo-600">
+                  <span className="font-mono text-xs font-extrabold text-[#111111]">
                     {quickIssue.complaintId}
                   </span>
-                  <h3 className="text-base font-bold text-slate-900">{quickIssue.title}</h3>
+                  <h3 id="quick-modal-title" className="font-display text-base font-extrabold text-[#111111]">
+                    {quickIssue.title}
+                  </h3>
                 </div>
                 {quickIssue.safetyOverride && (
-                  <ShieldAlert className="h-5 w-5 shrink-0 text-red-600" />
+                  <ShieldAlert className="h-5 w-5 shrink-0 text-[#FF5757]" aria-hidden="true" />
                 )}
               </div>
 
               {quickFeedback && (
-                <p className="rounded-lg bg-red-50 p-2.5 text-xs text-red-700">{quickFeedback}</p>
+                <p role="alert" className="rounded-lg border-2 border-[#111111] bg-[#FF5757] p-2.5 text-xs font-bold text-white">
+                  {quickFeedback}
+                </p>
               )}
 
               <div>
-                <label htmlFor="quick-status" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="quick-status" className="block text-xs font-extrabold uppercase text-[#111111]">
                   Update Status
                 </label>
                 <select
                   id="quick-status"
                   value={quickStatus}
                   onChange={(e) => setQuickStatus(e.target.value as IssueStatus)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                  className="brutal-input mt-1 w-full px-3 py-2 text-sm font-bold"
                 >
                   <option value="Under Review">Under Review</option>
                   <option value="In Progress">In Progress</option>
@@ -225,7 +247,7 @@ export const StaffDashboardPage: React.FC = () => {
               </div>
 
               <div>
-                <label htmlFor="quick-note" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="quick-note" className="block text-xs font-extrabold uppercase text-[#111111]">
                   Progress / Resolution Note
                 </label>
                 <textarea
@@ -234,7 +256,7 @@ export const StaffDashboardPage: React.FC = () => {
                   value={quickNote}
                   onChange={(e) => setQuickNote(e.target.value)}
                   placeholder="Describe action taken or resolution verification..."
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="brutal-input mt-1 w-full px-3 py-2 text-sm"
                 />
               </div>
 
@@ -242,15 +264,16 @@ export const StaffDashboardPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setQuickIssue(null)}
-                  className="rounded-lg border border-slate-300 px-3.5 py-2 text-xs font-semibold text-slate-700"
+                  className="brutal-btn bg-white px-3.5 py-2 text-xs font-extrabold uppercase text-[#111111]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="rounded-lg bg-navy-900 px-4 py-2 text-xs font-semibold text-white hover:bg-navy-800"
+                  disabled={isUpdating}
+                  className="brutal-btn bg-[#7ED957] px-4 py-2 text-xs font-extrabold uppercase text-[#111111] disabled:opacity-60"
                 >
-                  Save Update
+                  {isUpdating ? 'Saving...' : 'Save Update'}
                 </button>
               </div>
             </form>

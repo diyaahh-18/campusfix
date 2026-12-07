@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Search, RotateCcw } from 'lucide-react';
 import {
   ALL_PRIORITY_LEVELS,
@@ -7,6 +7,7 @@ import {
   DEPARTMENTS,
   ISSUE_CATEGORIES,
 } from '../constants/campus';
+import { useDebounce } from '../hooks/useDebounce';
 import { IssueFilters } from '../types/campusfix';
 
 interface IssueFiltersBarProps {
@@ -30,8 +31,21 @@ export const IssueFiltersBar: React.FC<IssueFiltersBarProps> = ({
   onChange,
   hideDepartmentFilter = false,
 }) => {
+  const [searchText, setSearchText] = useState(filters.search);
+  const debouncedSearch = useDebounce(searchText, 180);
+
+  useEffect(() => {
+    setSearchText(filters.search);
+  }, [filters.search]);
+
+  useEffect(() => {
+    if (debouncedSearch !== filters.search) {
+      onChange({ ...filters, search: debouncedSearch });
+    }
+  }, [debouncedSearch, filters, onChange]);
+
   const hasActiveFilters =
-    filters.search !== '' ||
+    searchText !== '' ||
     filters.status !== 'All' ||
     filters.priority !== 'All' ||
     filters.category !== 'All' ||
@@ -40,23 +54,23 @@ export const IssueFiltersBar: React.FC<IssueFiltersBarProps> = ({
     filters.dateRange !== 'all';
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+    <div className="brutal-card-static bg-white p-4">
       <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
         <div className="relative md:col-span-4">
           <label htmlFor="issue-search" className="sr-only">
             Search complaints
           </label>
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#444444]"
             aria-hidden="true"
           />
           <input
             id="issue-search"
-            type="text"
-            value={filters.search}
-            onChange={(e) => onChange({ ...filters, search: e.target.value })}
+            type="search"
+            value={searchText}
+            onChange={(e) => setSearchText(e.target.value)}
             placeholder="Search ID, title, building, reporter..."
-            className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            className="brutal-input w-full py-2 pl-9 pr-3 text-sm text-[#111111]"
           />
         </div>
 

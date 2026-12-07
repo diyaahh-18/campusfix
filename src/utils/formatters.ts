@@ -1,7 +1,27 @@
 import { IssueStatus, PriorityLevel } from '../types/campusfix';
 
 export function sanitizeText(input: string): string {
-  return input.replace(/[<>]/g, '').trim();
+  if (typeof input !== 'string') return '';
+  return input
+    // Strip ASCII control characters except standard newlines/tabs
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+    // Strip angle brackets to prevent HTML tag injection
+    .replace(/[<>]/g, '')
+    // Neutralize dangerous URI schemes if pasted in text
+    .replace(/\b(javascript|vbscript):/gi, '')
+    .trim();
+}
+
+export function isSafeImageUrl(url: string): boolean {
+  if (typeof url !== 'string' || !url.trim()) return false;
+  const trimmed = url.trim();
+  if (/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/i.test(trimmed)) {
+    return true;
+  }
+  if (/^https:\/\/.+/i.test(trimmed)) {
+    return true;
+  }
+  return false;
 }
 
 export function generateComplaintId(existingCount: number): string {

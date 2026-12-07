@@ -2,7 +2,6 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
-  CheckCircle2,
   FileImage,
   ShieldAlert,
   Sparkles,
@@ -15,7 +14,8 @@ import {
   calculationToBreakdownProps,
   PriorityBreakdownCard,
 } from '../components/PriorityBreakdownCard';
-import { PriorityBadge } from '../components/PriorityBadge';
+import { IssueConfirmationCard } from '../components/issue/IssueConfirmationCard';
+import { useDebounce } from '../hooks/useDebounce';
 import {
   CAMPUS_BUILDINGS,
   ISSUE_CATEGORIES,
@@ -78,23 +78,25 @@ export const ReportIssuePage: React.FC = () => {
   const [submittedIssue, setSubmittedIssue] = useState<Issue | null>(null);
 
   const parsedPeople = Math.max(1, Number(peopleAffected) || 1);
+  const debouncedTitle = useDebounce(title, 200);
+  const debouncedDescription = useDebounce(description, 200);
 
   const duplicateMatches = useMemo(() => {
     return detectPotentialDuplicates(
       {
-        title,
-        description,
+        title: debouncedTitle,
+        description: debouncedDescription,
         category,
         location,
       },
       issues
     );
-  }, [title, description, category, location, issues]);
+  }, [debouncedTitle, debouncedDescription, category, location, issues]);
 
   const livePriority = useMemo(() => {
     return calculatePriority({
-      title: title || `${category} issue`,
-      description: description || 'Pending details',
+      title: debouncedTitle || `${category} issue`,
+      description: debouncedDescription || 'Pending details',
       category,
       location,
       severity,
@@ -106,8 +108,8 @@ export const ReportIssuePage: React.FC = () => {
       unresolvedSimilarCount: duplicateMatches.length,
     });
   }, [
-    title,
-    description,
+    debouncedTitle,
+    debouncedDescription,
     category,
     location,
     severity,
@@ -140,6 +142,12 @@ export const ReportIssuePage: React.FC = () => {
     }
 
     const reader = new FileReader();
+    reader.onerror = () => {
+      setErrors((prev) => ({
+        ...prev,
+        attachment: 'Could not read that image file. Please try another photo.',
+      }));
+    };
     reader.onload = () => {
       if (typeof reader.result === 'string') {
         setAttachment({
@@ -224,72 +232,7 @@ export const ReportIssuePage: React.FC = () => {
         title="Complaint Submitted"
         subtitle="Your issue has been logged, prioritized, and routed automatically."
       >
-        <div className="mx-auto max-w-3xl space-y-6">
-          <div className="rounded-2xl border border-emerald-200 bg-white p-6 shadow-sm">
-            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-5">
-              <div className="flex items-start gap-3">
-                <div className="rounded-full bg-emerald-100 p-2.5 text-emerald-700">
-                  <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
-                </div>
-                <div>
-                  <span className="font-mono text-xs font-bold text-indigo-600">
-                    {submittedIssue.complaintId}
-                  </span>
-                  <h2 className="mt-0.5 text-xl font-bold text-slate-900">
-                    {submittedIssue.title}
-                  </h2>
-                  <p className="mt-1 text-xs text-slate-500">
-                    Reported in {submittedIssue.location}
-                    {submittedIssue.specificArea ? ` (${submittedIssue.specificArea})` : ''} ·
-                    Assigned to <strong>{submittedIssue.assignedDepartment}</strong>
-                  </p>
-                </div>
-              </div>
-              <PriorityBadge
-                level={submittedIssue.priorityLevel}
-                score={submittedIssue.priorityScore}
-                safetyOverride={submittedIssue.safetyOverride}
-                showScore
-              />
-            </div>
-
-            <div className="mt-5">
-              <PriorityBreakdownCard
-                score={submittedIssue.priorityScore}
-                level={submittedIssue.priorityLevel}
-                safetyOverride={submittedIssue.safetyOverride}
-                factors={submittedIssue.priorityFactors}
-                explanation={submittedIssue.priorityExplanation}
-                recommendedDepartment={submittedIssue.recommendedDepartment}
-                suggestedResponseSla={submittedIssue.suggestedResponseSla}
-              />
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-              <button
-                type="button"
-                onClick={handleReportAnother}
-                className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
-              >
-                Report Another Issue
-              </button>
-              <div className="flex flex-wrap gap-2.5">
-                <Link
-                  to="/my-complaints"
-                  className="rounded-lg border border-indigo-200 bg-indigo-50 px-4 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-100"
-                >
-                  View My Complaints
-                </Link>
-                <Link
-                  to={`/issues/${submittedIssue.id}`}
-                  className="rounded-lg bg-navy-900 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-800"
-                >
-                  Track Complaint Status →
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
+        <IssueConfirmationCard issue={submittedIssue} onReportAnother={handleReportAnother} />
       </AppLayout>
     );
   }
@@ -596,11 +539,14 @@ export const ReportIssuePage: React.FC = () => {
 
           {/* Optional Image Upload */}
           <div>
-            <label className="block text-sm font-semibold text-slate-800">
+            <label htmlFor="issue-photo-upload" className="block text-sm font-semibold text-slate-800">
               Optional Photo Evidence (JPG, PNG, WEBP · Max 2 MB)
             </label>
             {!attachment ? (
-              <label className="mt-1.5 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-5 text-center hover:border-indigo-400 hover:bg-indigo-50/30">
+              <label
+                htmlFor="issue-photo-upload"
+                className="mt-1.5 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-5 text-center focus-within:ring-2 focus-within:ring-indigo-500 hover:border-indigo-400 hover:bg-indigo-50/30"
+              >
                 <Upload className="h-6 w-6 text-slate-400" aria-hidden="true" />
                 <span className="mt-2 text-xs font-semibold text-slate-700">
                   Click to attach an image
@@ -609,6 +555,7 @@ export const ReportIssuePage: React.FC = () => {
                   Helps maintenance staff diagnose faster
                 </span>
                 <input
+                  id="issue-photo-upload"
                   type="file"
                   accept="image/jpeg,image/png,image/webp"
                   onChange={handleFileChange}

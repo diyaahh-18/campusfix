@@ -1,30 +1,20 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  AlertTriangle,
-  ArrowRight,
-  Building2,
-  CheckCircle2,
-  Clock,
-  Flame,
-  ShieldAlert,
-  Sparkles,
-  Users,
-  Zap,
-} from 'lucide-react';
+import { ArrowRight, ShieldAlert, Sparkles, Users, Zap } from 'lucide-react';
 import { CAMPUS_BUILDINGS, ISSUE_CATEGORIES } from '../../constants/campus';
 import { useCampusFix } from '../../context/CampusFixContext';
 import { detectPotentialDuplicates } from '../../engine/duplicateDetector';
 import { calculatePriority } from '../../engine/priorityEngine';
+import { useDebounce } from '../../hooks/useDebounce';
 import {
   Issue,
   IssueCategory,
   OperationalImpactLevel,
-  PriorityLevel,
   RecurrenceLevel,
   SeverityLevel,
   UrgencyLevel,
 } from '../../types/campusfix';
+import { LivePriorityPanel } from './LivePriorityPanel';
 
 const URGENCY_OPTIONS: UrgencyLevel[] = ['Low', 'Medium', 'High', 'Immediate'];
 const SEVERITY_MAP: Record<UrgencyLevel, SeverityLevel> = {
@@ -89,19 +79,6 @@ const PITCH_PRESETS: Array<{
   },
 ];
 
-function priorityStickerColors(level: PriorityLevel): string {
-  switch (level) {
-    case 'Critical':
-      return 'bg-[#FF5757] text-white';
-    case 'High':
-      return 'bg-[#FFDE59] text-[#111111]';
-    case 'Medium':
-      return 'bg-[#7CC6FE] text-[#111111]';
-    case 'Low':
-      return 'bg-[#7ED957] text-[#111111]';
-  }
-}
-
 export const BrutalSplitStage: React.FC = () => {
   const { issues, submitIssue } = useCampusFix();
 
@@ -118,14 +95,20 @@ export const BrutalSplitStage: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedIssue, setSubmittedIssue] = useState<Issue | null>(null);
 
+  const debouncedTitle = useDebounce(title, 200);
+  const debouncedDescription = useDebounce(description, 200);
+
   const duplicates = useMemo(() => {
-    return detectPotentialDuplicates({ title, description, category, location }, issues);
-  }, [title, description, category, location, issues]);
+    return detectPotentialDuplicates(
+      { title: debouncedTitle, description: debouncedDescription, category, location },
+      issues
+    );
+  }, [debouncedTitle, debouncedDescription, category, location, issues]);
 
   const livePriority = useMemo(() => {
     return calculatePriority({
-      title: title || `${category} campus issue`,
-      description: description || 'Pending issue description',
+      title: debouncedTitle || `${category} campus issue`,
+      description: debouncedDescription || 'Pending issue description',
       category,
       location,
       severity: SEVERITY_MAP[urgency],
@@ -137,8 +120,8 @@ export const BrutalSplitStage: React.FC = () => {
       unresolvedSimilarCount: duplicates.length,
     });
   }, [
-    title,
-    description,
+    debouncedTitle,
+    debouncedDescription,
     category,
     location,
     urgency,
@@ -199,11 +182,10 @@ export const BrutalSplitStage: React.FC = () => {
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
-      {/* Punchy Hero Title Block */}
       <div className="mb-8 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div className="max-w-3xl">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border-2 border-[#111111] bg-[#FFDE59] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#111111] shadow-brutal-sm">
-            <Sparkles className="h-3.5 w-3.5" />
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             Report · Prioritize · Resolve · Improve
           </div>
           <h1 className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-[#111111] sm:text-5xl">
@@ -219,7 +201,6 @@ export const BrutalSplitStage: React.FC = () => {
           </p>
         </div>
 
-        {/* 1-Click Pitch Presets */}
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-bold uppercase tracking-wider text-[#111111]">
             Pitch Presets:
@@ -237,9 +218,7 @@ export const BrutalSplitStage: React.FC = () => {
         </div>
       </div>
 
-      {/* Split-Screen Main Stage */}
       <div className="grid gap-6 lg:grid-cols-12">
-        {/* LEFT SIDE: Interactive Controls & Step-by-Step Inputs */}
         <form
           onSubmit={handleSubmit}
           noValidate
@@ -254,7 +233,6 @@ export const BrutalSplitStage: React.FC = () => {
             </span>
           </div>
 
-          {/* Step 1: Title */}
           <div>
             <label
               htmlFor="brutal-title"
@@ -272,7 +250,6 @@ export const BrutalSplitStage: React.FC = () => {
             />
           </div>
 
-          {/* Step 2: Category & Building */}
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label
@@ -317,7 +294,6 @@ export const BrutalSplitStage: React.FC = () => {
             </div>
           </div>
 
-          {/* Step 3: Chunky Urgency Toggles & People Slider */}
           <div className="space-y-4 rounded-[12px] border-2 border-[#111111] bg-[#FDFBF7] p-4">
             <div>
               <span className="mb-2 block text-xs font-extrabold uppercase tracking-wider">
@@ -348,7 +324,7 @@ export const BrutalSplitStage: React.FC = () => {
               <div>
                 <div className="mb-1.5 flex items-center justify-between text-xs font-extrabold uppercase">
                   <span className="inline-flex items-center gap-1">
-                    <Users className="h-3.5 w-3.5" /> People Affected
+                    <Users className="h-3.5 w-3.5" aria-hidden="true" /> People Affected
                   </span>
                   <span className="rounded border-2 border-[#111111] bg-[#FFDE59] px-2 py-0.5 text-xs font-extrabold">
                     ~{peopleAffected}
@@ -386,7 +362,6 @@ export const BrutalSplitStage: React.FC = () => {
               </div>
             </div>
 
-            {/* Chunky Safety Override Toggle */}
             <div className="flex items-center justify-between gap-3 rounded-[10px] border-2 border-[#111111] bg-white p-3">
               <div className="flex items-center gap-2.5">
                 <div className="rounded-lg border-2 border-[#111111] bg-[#FF5757] p-1.5 text-white">
@@ -416,7 +391,6 @@ export const BrutalSplitStage: React.FC = () => {
             </div>
           </div>
 
-          {/* Step 4: Description */}
           <div>
             <label
               htmlFor="brutal-desc"
@@ -449,9 +423,9 @@ export const BrutalSplitStage: React.FC = () => {
               disabled={isSubmitting}
               className="brutal-btn flex flex-1 items-center justify-center gap-2 bg-[#FFDE59] px-5 py-3.5 font-display text-sm font-extrabold uppercase tracking-wide text-[#111111] disabled:opacity-60"
             >
-              <Zap className="h-4 w-4 fill-[#111111]" />
+              <Zap className="h-4 w-4 fill-[#111111]" aria-hidden="true" />
               {isSubmitting ? 'Calculating & Saving...' : 'Run Triage & Submit Issue'}
-              <ArrowRight className="h-4 w-4 stroke-[2.5]" />
+              <ArrowRight className="h-4 w-4 stroke-[2.5]" aria-hidden="true" />
             </button>
             <Link
               to="/report"
@@ -462,151 +436,11 @@ export const BrutalSplitStage: React.FC = () => {
           </div>
         </form>
 
-        {/* RIGHT SIDE: Live Dynamic Output Cards with Colorful Status Stickers */}
-        <div className="space-y-5 lg:col-span-5">
-          {/* Live Output Card */}
-          <div className="brutal-card-static relative bg-white p-5 sm:p-6">
-            {/* Floating Rotated Sticker */}
-            <div
-              className={`brutal-sticker absolute -right-2 -top-3 rotate-2 px-3.5 py-1 font-display text-xs font-extrabold uppercase ${priorityStickerColors(
-                livePriority.level
-              )}`}
-            >
-              {livePriority.level} PRIORITY
-            </div>
-
-            <div className="flex items-center justify-between border-b-2 border-[#111111] pb-3">
-              <div>
-                <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#555555]">
-                  02 / Real-Time Decision Output
-                </p>
-                <h2 className="font-display text-3xl font-extrabold text-[#111111]">
-                  {livePriority.score}
-                  <span className="text-base font-bold text-[#666666]"> / 100</span>
-                </h2>
-              </div>
-              {livePriority.safetyOverride && (
-                <span className="brutal-sticker -rotate-2 bg-[#FF5757] px-3 py-1 text-[11px] font-extrabold uppercase text-white">
-                  Safety Override!
-                </span>
-              )}
-            </div>
-
-            {/* Department & SLA Stickers */}
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-[12px] border-2 border-[#111111] bg-[#7ED957] p-3">
-                <p className="flex items-center gap-1 text-[10px] font-extrabold uppercase">
-                  <Building2 className="h-3.5 w-3.5" /> Assigned Dept
-                </p>
-                <p className="mt-1 font-display text-sm font-extrabold text-[#111111]">
-                  {livePriority.recommendedDepartment}
-                </p>
-              </div>
-              <div className="rounded-[12px] border-2 border-[#111111] bg-[#FFDE59] p-3">
-                <p className="flex items-center gap-1 text-[10px] font-extrabold uppercase">
-                  <Clock className="h-3.5 w-3.5" /> Target SLA
-                </p>
-                <p className="mt-1 text-xs font-extrabold text-[#111111]">
-                  {livePriority.suggestedResponseSla}
-                </p>
-              </div>
-            </div>
-
-            {/* Context Explanation */}
-            <div className="mt-4 rounded-[12px] border-2 border-[#111111] bg-[#FDFBF7] p-3.5">
-              <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#111111]">
-                Why This Score?
-              </p>
-              <p className="mt-1 text-xs font-medium leading-relaxed text-[#222222]">
-                {livePriority.explanation}
-              </p>
-            </div>
-
-            {/* 5 Weighted Factor Bars */}
-            <div className="mt-4 space-y-2.5">
-              {[
-                { label: 'Safety Risk (35%)', val: livePriority.factors.safetyRisk, color: 'bg-[#FF5757]' },
-                { label: 'People Affected (20%)', val: livePriority.factors.peopleAffected, color: 'bg-[#FFDE59]' },
-                { label: 'Urgency (20%)', val: livePriority.factors.urgency, color: 'bg-[#7CC6FE]' },
-                { label: 'Operational Impact (15%)', val: livePriority.factors.operationalImpact, color: 'bg-[#C4B5FD]' },
-                { label: 'Recurrence (10%)', val: livePriority.factors.recurrence, color: 'bg-[#7ED957]' },
-              ].map((f) => (
-                <div key={f.label}>
-                  <div className="mb-1 flex items-center justify-between text-[11px] font-bold">
-                    <span>{f.label}</span>
-                    <span>{f.val}/100</span>
-                  </div>
-                  <div className="h-3 w-full overflow-hidden rounded-full border-2 border-[#111111] bg-[#FDFBF7]">
-                    <div
-                      className={`h-full border-r-2 border-[#111111] transition-all duration-200 ${f.color}`}
-                      style={{ width: `${f.val}%` }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Duplicate Detector Warning Sticker Card */}
-          {duplicates.length > 0 && (
-            <div className="brutal-card-static bg-[#FFDE59] p-4">
-              <div className="flex items-start gap-2.5">
-                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 stroke-[2.5] text-[#111111]" />
-                <div className="flex-1">
-                  <p className="font-display text-xs font-extrabold uppercase">
-                    Duplicate Radar Triggered! ({duplicates[0].similarityScore}% Match)
-                  </p>
-                  <p className="mt-1 text-xs font-bold text-[#111111]">
-                    Active ticket {duplicates[0].issue.complaintId}: &ldquo;
-                    {duplicates[0].issue.title}&rdquo;
-                  </p>
-                  <Link
-                    to={`/issues/${duplicates[0].issue.id}`}
-                    className="mt-2 inline-block text-xs font-extrabold underline"
-                  >
-                    Inspect Existing Issue →
-                  </Link>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Post-Submission Ticket Card */}
-          {submittedIssue && (
-            <div className="brutal-card-static bg-[#7ED957] p-4">
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 stroke-[2.5] text-[#111111]" />
-                  <div>
-                    <p className="font-display text-sm font-extrabold uppercase">
-                      Logged {submittedIssue.complaintId}!
-                    </p>
-                    <p className="mt-0.5 text-xs font-bold text-[#111111]">
-                      Saved to persistent queue &amp; routed to {submittedIssue.assignedDepartment}.
-                    </p>
-                  </div>
-                </div>
-                <Link
-                  to={`/issues/${submittedIssue.id}`}
-                  className="brutal-btn shrink-0 bg-white px-3 py-1.5 text-xs font-extrabold uppercase"
-                >
-                  Track →
-                </Link>
-              </div>
-            </div>
-          )}
-
-          {!submittedIssue && duplicates.length === 0 && (
-            <div className="brutal-card-static flex items-center justify-between bg-[#111111] p-4 text-white">
-              <div className="flex items-center gap-2.5">
-                <Flame className="h-5 w-5 text-[#FFDE59]" />
-                <span className="text-xs font-bold">
-                  Ready for live pitch — hit &ldquo;Run Triage &amp; Submit&rdquo; to persist!
-                </span>
-              </div>
-            </div>
-          )}
-        </div>
+        <LivePriorityPanel
+          livePriority={livePriority}
+          duplicates={duplicates}
+          submittedIssue={submittedIssue}
+        />
       </div>
     </section>
   );

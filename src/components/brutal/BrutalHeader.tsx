@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Bolt, Plus, Users, ShieldCheck, BarChart3, Wrench, Info } from 'lucide-react';
 import { useCampusFix } from '../../context/CampusFixContext';
@@ -7,8 +7,8 @@ import { formatDurationHours } from '../../utils/formatters';
 
 export const BrutalHeader: React.FC = () => {
   const { currentUser, issues } = useCampusFix();
-  const metrics = computeDashboardMetrics(issues);
-  const hotspots = computeRecurringHotspots(issues);
+  const metrics = useMemo(() => computeDashboardMetrics(issues), [issues]);
+  const hotspots = useMemo(() => computeRecurringHotspots(issues), [issues]);
   const topHotspot = hotspots[0];
 
   const tickerItems = [

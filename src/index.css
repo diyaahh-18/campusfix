@@ -19,6 +19,11 @@
   .font-display {
     font-family: 'Space Grotesk', 'Syne', sans-serif;
   }
+
+  :focus-visible {
+    outline: 3px solid #007aff;
+    outline-offset: 2px;
+  }
 }
 
 @layer utilities {

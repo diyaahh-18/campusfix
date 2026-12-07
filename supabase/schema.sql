@@ -179,10 +179,20 @@ CREATE POLICY "Authorized actors create issue updates"
   TO authenticated
   WITH CHECK (updated_by = auth.uid());
 
--- Attachments: visible if parent issue is visible
+-- Attachments: visible if parent issue is visible; reporters can attach to their own issues
 CREATE POLICY "Attachments follow issue visibility"
   ON public.attachments FOR SELECT
   TO authenticated
   USING (
     EXISTS (SELECT 1 FROM public.issues i WHERE i.id = attachments.issue_id)
+  );
+
+CREATE POLICY "Reporters can add attachments to own issues"
+  ON public.attachments FOR INSERT
+  TO authenticated
+  WITH CHECK (
+    EXISTS (
+      SELECT 1 FROM public.issues i
+      WHERE i.id = attachments.issue_id AND i.reported_by = auth.uid()
+    )
   );

@@ -11,7 +11,7 @@ import {
   PriorityLevel,
   User,
 } from '../types/campusfix';
-import { generateComplaintId, sanitizeText } from '../utils/formatters';
+import { generateComplaintId, isSafeImageUrl, sanitizeText } from '../utils/formatters';
 
 const STORAGE_KEYS = {
   ISSUES: 'campusfix_issues_v1',
@@ -63,7 +63,11 @@ export function loadStore(): PersistedStore {
     if (version === CURRENT_SEED_VERSION && rawIssues && rawUpdates) {
       const parsedIssues = JSON.parse(rawIssues) as Issue[];
       const parsedUpdates = JSON.parse(rawUpdates) as IssueUpdate[];
-      if (Array.isArray(parsedIssues) && Array.isArray(parsedUpdates)) {
+      if (
+        Array.isArray(parsedIssues) &&
+        Array.isArray(parsedUpdates) &&
+        parsedIssues.every((i) => i && typeof i.id === 'string' && typeof i.title === 'string')
+      ) {
         return { issues: parsedIssues, updates: parsedUpdates };
       }
     }
@@ -153,8 +157,11 @@ export function validateNewIssueInput(input: NewIssueInput): void {
     if (!allowedTypes.includes(input.attachment.fileType)) {
       throw new ValidationError('Attachment must be a JPG, PNG, or WEBP image.');
     }
-    if (input.attachment.fileSize > 2 * 1024 * 1024) {
+    if (input.attachment.fileSize <= 0 || input.attachment.fileSize > 2 * 1024 * 1024) {
       throw new ValidationError('Attachment size must be 2 MB or less.');
+    }
+    if (!isSafeImageUrl(input.attachment.fileUrl)) {
+      throw new ValidationError('Attachment URL must be a valid image Data URL or HTTPS link.');
     }
   }
 }
