@@ -10,11 +10,11 @@ interface StatCardProps {
 }
 
 const TONE_STYLES: Record<NonNullable<StatCardProps['tone']>, string> = {
-  default: 'bg-slate-100 text-slate-700',
-  danger: 'bg-red-50 text-red-600',
-  warning: 'bg-orange-50 text-orange-600',
-  success: 'bg-emerald-50 text-emerald-600',
-  indigo: 'bg-indigo-50 text-indigo-600',
+  default: 'bg-[#8E8E93]/12 text-[#636366]',
+  danger: 'bg-[#FF3B30]/12 text-[#FF3B30]',
+  warning: 'bg-[#FF9500]/15 text-[#FF9500]',
+  success: 'bg-[#34C759]/15 text-[#248A3D]',
+  indigo: 'bg-[#007AFF]/12 text-[#007AFF]',
 };
 
 export const StatCard: React.FC<StatCardProps> = ({
@@ -25,14 +25,16 @@ export const StatCard: React.FC<StatCardProps> = ({
   tone = 'default',
 }) => {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
+    <div className="ios-card p-5 transition-all hover:shadow-ios-float">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{title}</p>
-          <p className="mt-2 text-2xl font-bold tracking-tight text-slate-900">{value}</p>
-          {subtitle && <p className="mt-1 text-xs text-slate-500">{subtitle}</p>}
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93]">
+            {title}
+          </p>
+          <p className="mt-2 text-2xl font-bold tracking-tight text-[#1C1C1E]">{value}</p>
+          {subtitle && <p className="mt-1 text-xs text-[#8E8E93]">{subtitle}</p>}
         </div>
-        <div className={`rounded-lg p-2.5 ${TONE_STYLES[tone]}`}>
+        <div className={`rounded-[14px] p-2.5 ${TONE_STYLES[tone]}`}>
           <Icon className="h-5 w-5" aria-hidden="true" />
         </div>
       </div>

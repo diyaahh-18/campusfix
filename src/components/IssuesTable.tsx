@@ -25,18 +25,18 @@ export const IssuesTable: React.FC<IssuesTableProps> = ({
 }) => {
   if (issues.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
-        <div className="rounded-full bg-slate-100 p-3 text-slate-400">
+      <div className="ios-card flex flex-col items-center justify-center border-dashed px-6 py-12 text-center">
+        <div className="rounded-full bg-[#F2F2F7] p-3 text-[#8E8E93]">
           <Inbox className="h-6 w-6" aria-hidden="true" />
         </div>
-        <h3 className="mt-3 text-sm font-semibold text-slate-900">{emptyTitle}</h3>
-        <p className="mt-1 max-w-sm text-xs text-slate-500">{emptyDescription}</p>
+        <h3 className="mt-3 text-sm font-semibold text-[#1C1C1E]">{emptyTitle}</h3>
+        <p className="mt-1 max-w-sm text-xs text-[#8E8E93]">{emptyDescription}</p>
       </div>
     );
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+    <div className="ios-card overflow-hidden">
       <div className="overflow-x-auto">
         <table className="min-w-full divide-y divide-slate-200 text-left">
           <thead className="bg-slate-50/80">

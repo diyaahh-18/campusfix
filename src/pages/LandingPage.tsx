@@ -1,312 +1,267 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowRight,
-  Brain,
-  Building,
-  CheckCircle2,
-  ClipboardCheck,
-  Clock,
-  GitBranch,
-  Layers,
+  Home,
+  Compass,
+  BarChart3,
+  User as UserIcon,
   ShieldAlert,
+  CheckCircle2,
+  ChevronRight,
+  Zap,
   Sparkles,
-  Wrench,
+  ArrowUpRight,
 } from 'lucide-react';
+import { IosAnalyticsTab } from '../components/ios/IosAnalyticsTab';
+import { IosCategoryIcon } from '../components/ios/IosCategoryIcon';
+import { IosDemoTab } from '../components/ios/IosDemoTab';
+import { IosIssueSheetModal } from '../components/ios/IosIssueSheetModal';
+import { IosProfileTab } from '../components/ios/IosProfileTab';
+import { IosWorkspaceCard } from '../components/ios/IosWorkspaceCard';
 import { useCampusFix } from '../context/CampusFixContext';
 import { computeDashboardMetrics } from '../engine/analyticsEngine';
-import { formatDurationHours } from '../utils/formatters';
+import { Issue } from '../types/campusfix';
+import { formatDurationHours, formatRelativeTime } from '../utils/formatters';
+
+type TabKey = 'home' | 'demo' | 'analytics' | 'profile';
 
 export const LandingPage: React.FC = () => {
-  const { issues, isDemoMode } = useCampusFix();
-  const metrics = computeDashboardMetrics(issues);
+  const { currentUser, issues } = useCampusFix();
+  const [activeTab, setActiveTab] = useState<TabKey>('home');
+  const [selectedIssue, setSelectedIssue] = useState<Issue | null>(null);
+
+  const metrics = useMemo(() => computeDashboardMetrics(issues), [issues]);
+
+  const recentIssues = useMemo(
+    () =>
+      issues
+        .slice()
+        .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+        .slice(0, 5),
+    [issues]
+  );
+
+  const tabs: Array<{
+    key: TabKey;
+    label: string;
+    icon: React.ComponentType<{ className?: string }>;
+  }> = [
+    { key: 'home', label: 'Home', icon: Home },
+    { key: 'demo', label: 'Demo', icon: Compass },
+    { key: 'analytics', label: 'Analytics', icon: BarChart3 },
+    { key: 'profile', label: 'Profile', icon: UserIcon },
+  ];
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      {/* Top Navbar */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6">
-          <Link to="/" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-900 text-white">
-              <Building className="h-5 w-5" aria-hidden="true" />
-            </div>
+    <div className="min-h-screen bg-[#E5E5EA] sm:py-6">
+      {/* Centered Native Mobile App Frame (max-width 480px on desktop, full-bleed on mobile) */}
+      <div className="relative mx-auto flex min-h-screen w-full max-w-[480px] flex-col bg-[#F2F2F7] sm:min-h-[844px] sm:rounded-[40px] sm:border sm:border-black/[0.08] sm:shadow-[0_24px_60px_rgba(0,0,0,0.12)] sm:overflow-hidden">
+        {/* 1. Sticky Frosted-Glass Top Navigation Bar */}
+        <header className="ios-glass sticky top-0 z-30 border-b border-black/[0.06] px-5 pb-3.5 pt-4">
+          <div className="flex items-center justify-between gap-3">
             <div>
-              <span className="block text-base font-bold tracking-tight text-navy-900">
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#34C759]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#248A3D]">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#34C759]" />
+                  Live · {metrics.pending} Active
+                </span>
+                <span className="text-[11px] font-medium text-[#8E8E93]">
+                  CampusOps
+                </span>
+              </div>
+              <h1 className="mt-1 text-[32px] font-bold leading-tight tracking-[-0.03em] text-[#1C1C1E]">
                 CampusFix
-              </span>
-              <span className="block text-[10px] font-semibold uppercase tracking-widest text-indigo-600">
-                Report · Prioritize · Resolve
-              </span>
+              </h1>
             </div>
-          </Link>
 
-          <nav className="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
-            <a href="#how-it-works" className="hover:text-navy-900">
-              How It Works
-            </a>
-            <a href="#priority-engine" className="hover:text-navy-900">
-              Priority Engine
-            </a>
-            <a href="#capabilities" className="hover:text-navy-900">
-              Capabilities
-            </a>
-          </nav>
-
-          <div className="flex items-center gap-2.5">
-            <Link
-              to="/login"
-              className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 sm:text-sm"
+            <button
+              type="button"
+              onClick={() => setActiveTab('profile')}
+              aria-label="Open profile and role switcher"
+              className="ios-pressable flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#007AFF] to-[#5856D6] text-sm font-bold text-white shadow-sm ring-2 ring-white"
             >
-              Explore Demo
-            </Link>
-            <Link
-              to="/report"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-navy-900 px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-navy-800 sm:text-sm"
-            >
-              Report an Issue
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+              {currentUser ? currentUser.name.charAt(0) : <UserIcon className="h-4 w-4" />}
+            </button>
           </div>
-        </div>
-      </header>
+        </header>
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-navy-950 via-navy-900 to-navy-800 text-white">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/15 px-3.5 py-1 text-xs font-medium text-indigo-200">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              Hack2skill · Campus &amp; Industries | Smarter Campus Operations
-            </div>
-            <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-              Stop losing campus issues in chats and phone calls.
-            </h1>
-            <p className="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg">
-              <strong className="text-white">CampusFix</strong> centralizes campus maintenance
-              reporting, automatically scores every complaint using a transparent 5-factor priority
-              engine, routes it to the right department, and tracks resolution end-to-end.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <Link
-                to="/report"
-                className="inline-flex items-center gap-2 rounded-xl bg-indigo-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 hover:bg-indigo-400"
-              >
-                Report an Issue
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link
-                to="/login"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-500/50 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur hover:bg-white/20"
-              >
-                Explore Role-Based Demo
-              </Link>
-            </div>
-          </div>
-
-          {/* Live Dynamic Stats Bar */}
-          <div className="mt-12 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur">
-            <div className="mb-3 flex items-center justify-between text-xs text-slate-300">
-              <span className="font-semibold uppercase tracking-wider">
-                Live Platform Metrics ({isDemoMode ? 'Calculated from Demo Dataset' : 'Live Database'})
-              </span>
-              <Link to="/analytics" className="text-indigo-300 hover:underline">
-                View Full Analytics →
-              </Link>
-            </div>
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-              <div className="rounded-xl bg-white/5 p-4">
-                <p className="text-xs text-slate-300">Total Tracked Issues</p>
-                <p className="mt-1 text-2xl font-bold text-white">{metrics.total}</p>
-              </div>
-              <div className="rounded-xl bg-white/5 p-4">
-                <p className="text-xs text-slate-300">Critical &amp; High Active</p>
-                <p className="mt-1 text-2xl font-bold text-orange-300">
-                  {metrics.critical + metrics.highPriority}
-                </p>
-              </div>
-              <div className="rounded-xl bg-white/5 p-4">
-                <p className="text-xs text-slate-300">Resolved Issues</p>
-                <p className="mt-1 text-2xl font-bold text-emerald-300">
-                  {metrics.resolved} ({metrics.resolutionRate}%)
-                </p>
-              </div>
-              <div className="rounded-xl bg-white/5 p-4">
-                <p className="text-xs text-slate-300">Avg Resolution Time</p>
-                <p className="mt-1 text-2xl font-bold text-indigo-200">
-                  {formatDurationHours(metrics.avgResolutionHours)}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* How It Works */}
-      <section id="how-it-works" className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-widest text-indigo-600">
-            End-to-End Workflow
-          </p>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-            How CampusFix turns raw complaints into fast resolution
-          </h2>
-        </div>
-
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            {
-              step: '01',
-              title: 'Context-Rich Report',
-              desc: 'Students or faculty log the issue with building, affected headcount, severity, and duplicate checks.',
-              icon: ClipboardCheck,
-            },
-            {
-              step: '02',
-              title: 'Smart Prioritization',
-              desc: 'Weighted engine scores Safety (35%), People (20%), Urgency (20%), Impact (15%), and Recurrence (10%).',
-              icon: Brain,
-            },
-            {
-              step: '03',
-              title: 'Automated Routing',
-              desc: 'Complaints are routed to Electrical, Plumbing, IT, Lab, Infrastructure, Housekeeping, or Safety teams.',
-              icon: GitBranch,
-            },
-            {
-              step: '04',
-              title: 'Tracked Resolution',
-              desc: 'Staff update work logs with timestamps while admins monitor SLA compliance and recurring hotspots.',
-              icon: CheckCircle2,
-            },
-          ].map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.step}
-                className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="rounded-lg bg-indigo-50 p-2.5 text-indigo-600">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <span className="font-mono text-xs font-bold text-slate-400">{item.step}</span>
-                </div>
-                <h3 className="mt-4 text-base font-bold text-slate-900">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.desc}</p>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Priority Engine Explainer */}
-      <section id="priority-engine" className="border-y border-slate-200 bg-white py-16">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:items-center">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-indigo-600">
-              Intelligent Decision Engine
-            </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-              Transparent, deterministic prioritization — not a black box
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
-              Instead of First-In-First-Out queues where a sparking classroom socket waits behind a
-              broken desk hinge, CampusFix computes an auditable priority score (0–100) and
-              explains every decision in plain English.
-            </p>
-            <div className="mt-6 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">
-              <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-red-600" aria-hidden="true" />
-              <div>
-                <span className="font-semibold">Immediate Safety Override:</span> Any report
-                involving an immediate threat to human safety is automatically elevated to{' '}
-                <span className="font-semibold">Critical</span> regardless of raw score.
-              </div>
-            </div>
-          </div>
-
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-700">
-              Weighted Scoring Formula
-            </h3>
-            <div className="mt-4 space-y-3">
-              {[
-                { label: 'Safety Risk & Hazard Signals', weight: '35%', bar: 'w-[35%] bg-red-500' },
-                { label: 'Estimated People Affected', weight: '20%', bar: 'w-[20%] bg-orange-500' },
-                { label: 'Time Urgency & Severity', weight: '20%', bar: 'w-[20%] bg-indigo-500' },
-                { label: 'Operational & Academic Impact', weight: '15%', bar: 'w-[15%] bg-sky-500' },
-                { label: 'Recurrence & Unresolved Duplicates', weight: '10%', bar: 'w-[10%] bg-emerald-500' },
-              ].map((row) => (
-                <div key={row.label} className="rounded-lg bg-white p-3 shadow-xs">
-                  <div className="flex items-center justify-between text-xs font-semibold text-slate-800">
-                    <span>{row.label}</span>
-                    <span className="text-indigo-600">{row.weight}</span>
-                  </div>
-                  <div className="mt-2 h-2 w-full rounded-full bg-slate-100">
-                    <div className={`h-full rounded-full ${row.bar}`} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Capabilities */}
-      <section id="capabilities" className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <div className="grid gap-6 md:grid-cols-3">
-          {[
-            {
-              title: 'Student & Faculty Portal',
-              desc: 'Submit issues with live priority previews, check for similar active complaints, and follow step-by-step resolution updates.',
-              icon: Layers,
-              cta: 'Open Student Demo',
-              to: '/login',
-            },
-            {
-              title: 'Maintenance Staff Workbench',
-              desc: 'Department-scoped queues ranked by urgency and SLA target, with one-click status transitions and resolution notes.',
-              icon: Wrench,
-              cta: 'Open Staff Demo',
-              to: '/login',
-            },
-            {
-              title: 'Admin Command & Analytics',
-              desc: 'Monitor campus-wide KPIs, override priorities with audit trails, inspect building hotspots, and balance department workload.',
-              icon: Clock,
-              cta: 'Open Admin Demo',
-              to: '/login',
-            },
-          ].map((card) => {
-            const Icon = card.icon;
-            return (
-              <div
-                key={card.title}
-                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
-              >
-                <div>
-                  <div className="inline-flex rounded-lg bg-navy-50 p-2.5 text-navy-800">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-4 text-lg font-bold text-slate-900">{card.title}</h3>
-                  <p className="mt-2 text-sm text-slate-600">{card.desc}</p>
-                </div>
-                <Link
-                  to={card.to}
-                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-700"
+        {/* Scrollable Content Area */}
+        <main className="flex-1 space-y-5 px-4 pb-28 pt-4">
+          {activeTab === 'home' && (
+            <>
+              {/* 2. Hero / Quick-Action 2-Column Bento Grid */}
+              <section aria-label="Campus summary metrics" className="grid grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('demo')}
+                  className="ios-card ios-pressable flex flex-col justify-between p-4 text-left"
                 >
-                  {card.cta}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+                  <div className="flex items-center justify-between">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-[12px] bg-[#FF3B30]/12 text-[#FF3B30]">
+                      <ShieldAlert className="h-4 w-4" aria-hidden="true" />
+                    </div>
+                    <span className="rounded-full bg-[#FF3B30]/12 px-2 py-0.5 text-[10px] font-bold text-[#FF3B30]">
+                      URGENT
+                    </span>
+                  </div>
+                  <div className="mt-3">
+                    <p className="text-2xl font-bold tracking-tight text-[#1C1C1E]">
+                      {metrics.critical + metrics.highPriority}
+                    </p>
+                    <p className="text-xs font-medium text-[#8E8E93]">
+                      Critical &amp; High Active
+                    </p>
+                  </div>
+                </button>
 
-      <footer className="border-t border-slate-200 bg-white py-8 text-center text-xs text-slate-500">
-        CampusFix · Intelligent Campus Issue Reporting &amp; Resolution System · Built for Hack2skill
-        (H2S)
-      </footer>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('analytics')}
+                  className="ios-card ios-pressable flex flex-col justify-between p-4 text-left"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-[12px] bg-[#34C759]/15 text-[#248A3D]">
+                      <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                    </div>
+                    <span className="rounded-full bg-[#34C759]/15 px-2 py-0.5 text-[10px] font-bold text-[#248A3D]">
+                      {metrics.resolutionRate}% SLA
+                    </span>
+                  </div>
+                  <div className="mt-3">
+                    <p className="text-2xl font-bold tracking-tight text-[#1C1C1E]">
+                      {formatDurationHours(metrics.avgResolutionHours)}
+                    </p>
+                    <p className="text-xs font-medium text-[#8E8E93]">
+                      Avg Resolution ({metrics.resolved} fixed)
+                    </p>
+                  </div>
+                </button>
+
+                <Link
+                  to="/admin"
+                  className="ios-card ios-pressable flex items-center gap-3 p-3.5"
+                >
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-[#007AFF]/12 text-[#007AFF]">
+                    <Sparkles className="h-4 w-4" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-xs font-bold text-[#1C1C1E]">Admin Console</p>
+                    <p className="truncate text-[11px] text-[#8E8E93]">Full desktop ops</p>
+                  </div>
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#C7C7CC]" />
+                </Link>
+
+                <Link
+                  to="/staff"
+                  className="ios-card ios-pressable flex items-center gap-3 p-3.5"
+                >
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-[#5856D6]/12 text-[#5856D6]">
+                    <Zap className="h-4 w-4" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-xs font-bold text-[#1C1C1E]">Staff Queue</p>
+                    <p className="truncate text-[11px] text-[#8E8E93]">Dept dispatch</p>
+                  </div>
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#C7C7CC]" />
+                </Link>
+              </section>
+
+              {/* 3. Interactive Core Workspace Card */}
+              <IosWorkspaceCard />
+
+              {/* 4. Recent Activity / Grouped iOS Feed List */}
+              <section aria-label="Recent campus activity" className="space-y-2.5">
+                <div className="flex items-center justify-between px-1">
+                  <h2 className="text-[13px] font-semibold uppercase tracking-wider text-[#8E8E93]">
+                    Recent Activity
+                  </h2>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('demo')}
+                    className="text-xs font-semibold text-[#007AFF] hover:underline"
+                  >
+                    See All ({issues.length})
+                  </button>
+                </div>
+
+                <div className="ios-card divide-y divide-black/[0.06] overflow-hidden">
+                  {recentIssues.map((issue) => (
+                    <button
+                      key={issue.id}
+                      type="button"
+                      onClick={() => setSelectedIssue(issue)}
+                      className="ios-pressable flex w-full items-center gap-3 px-4 py-3.5 text-left hover:bg-[#F9F9FB]"
+                    >
+                      <IosCategoryIcon category={issue.category} />
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-[14px] font-semibold text-[#1C1C1E]">
+                          {issue.title}
+                        </p>
+                        <p className="mt-0.5 truncate text-xs text-[#8E8E93]">
+                          {issue.location} · {issue.assignedDepartment.replace(' Department', '')} ·{' '}
+                          {formatRelativeTime(issue.createdAt)}
+                        </p>
+                      </div>
+                      <div className="flex shrink-0 items-center gap-2">
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                            issue.priorityLevel === 'Critical'
+                              ? 'bg-[#FF3B30]/12 text-[#FF3B30]'
+                              : issue.priorityLevel === 'High'
+                              ? 'bg-[#FF9500]/15 text-[#C93400]'
+                              : issue.priorityLevel === 'Medium'
+                              ? 'bg-[#FFCC00]/20 text-[#996600]'
+                              : 'bg-[#34C759]/15 text-[#248A3D]'
+                          }`}
+                        >
+                          {issue.priorityLevel}
+                        </span>
+                        <ChevronRight className="h-4 w-4 text-[#C7C7CC]" aria-hidden="true" />
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </section>
+            </>
+          )}
+
+          {activeTab === 'demo' && <IosDemoTab onSelectIssue={setSelectedIssue} />}
+          {activeTab === 'analytics' && <IosAnalyticsTab />}
+          {activeTab === 'profile' && <IosProfileTab />}
+        </main>
+
+        {/* 5. Floating Pill-Shaped Frosted Glass Bottom Tab Bar */}
+        <nav
+          aria-label="Bottom tab navigation"
+          className="pointer-events-none fixed bottom-4 left-1/2 z-40 w-[calc(100%-2rem)] max-w-[448px] -translate-x-1/2 sm:absolute sm:bottom-5"
+        >
+          <div className="ios-glass-card pointer-events-auto grid grid-cols-4 rounded-full border border-black/[0.08] p-1.5 shadow-ios-float">
+            {tabs.map((tab) => {
+              const Icon = tab.icon;
+              const isActive = activeTab === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => setActiveTab(tab.key)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`ios-pressable flex flex-col items-center justify-center gap-0.5 rounded-full py-2 text-[11px] font-semibold transition-colors ${
+                    isActive
+                      ? 'bg-[#007AFF]/12 text-[#007AFF]'
+                      : 'text-[#8E8E93] hover:text-[#1C1C1E]'
+                  }`}
+                >
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+
+        {/* Frosted-Glass Issue Detail Modal Sheet */}
+        <IosIssueSheetModal issue={selectedIssue} onClose={() => setSelectedIssue(null)} />
+      </div>
     </div>
   );
 };
