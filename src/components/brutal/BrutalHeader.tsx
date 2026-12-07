@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Bolt, Plus, Users, ShieldCheck, BarChart3, Wrench } from 'lucide-react';
+import { Bolt, Plus, Users, ShieldCheck, BarChart3, Wrench, Info } from 'lucide-react';
 import { useCampusFix } from '../../context/CampusFixContext';
 import { computeDashboardMetrics, computeRecurringHotspots } from '../../engine/analyticsEngine';
 import { formatDurationHours } from '../../utils/formatters';
@@ -76,6 +76,13 @@ export const BrutalHeader: React.FC = () => {
             >
               <BarChart3 className="h-3.5 w-3.5" />
               Analytics
+            </Link>
+            <Link
+              to="/about"
+              className="brutal-btn inline-flex items-center gap-1.5 bg-white px-3 py-1.5 text-xs font-bold text-[#111111]"
+            >
+              <Info className="h-3.5 w-3.5" />
+              About Us
             </Link>
           </nav>
 

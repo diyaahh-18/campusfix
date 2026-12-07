@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import { CampusFixProvider, useCampusFix } from './context/CampusFixContext';
+import { AboutPage } from './pages/AboutPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { AnalyticsPage } from './pages/AnalyticsPage';
 import { IssueDetailPage } from './pages/IssueDetailPage';
@@ -45,6 +46,7 @@ const AppRoutes: React.FC = () => {
   return (
     <Routes>
       <Route path="/" element={<LandingPage />} />
+      <Route path="/about" element={<AboutPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/student" element={<StudentDashboardPage />} />
       <Route path="/report" element={<ReportIssuePage />} />

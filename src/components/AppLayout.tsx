@@ -13,6 +13,7 @@ import {
   X,
   Bolt,
   Home,
+  Info,
 } from 'lucide-react';
 import { useCampusFix } from '../context/CampusFixContext';
 
@@ -119,10 +120,18 @@ export const AppLayout: React.FC<{ title: string; subtitle?: string; children: R
         <Link
           to="/"
           onClick={() => setMobileOpen(false)}
-          className="brutal-btn mb-3 flex items-center gap-2.5 bg-white px-3 py-2 text-xs font-extrabold uppercase text-[#111111]"
+          className="brutal-btn mb-2 flex items-center gap-2.5 bg-white px-3 py-2 text-xs font-extrabold uppercase text-[#111111]"
         >
           <Home className="h-4 w-4" aria-hidden="true" />
           <span>Main Stage</span>
+        </Link>
+        <Link
+          to="/about"
+          onClick={() => setMobileOpen(false)}
+          className="brutal-btn mb-3 flex items-center gap-2.5 bg-white px-3 py-2 text-xs font-extrabold uppercase text-[#111111]"
+        >
+          <Info className="h-4 w-4" aria-hidden="true" />
+          <span>About Us</span>
         </Link>
 
         {visibleNav.map((item) => {
