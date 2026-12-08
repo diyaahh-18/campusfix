@@ -100,34 +100,49 @@ export const AnalyticsPage: React.FC = () => {
         {/* Charts Grid */}
         <div className="grid gap-6 lg:grid-cols-2">
           {/* Categories */}
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="text-sm font-bold text-slate-900">Most Reported Issue Categories</h2>
-            <p className="mb-4 text-xs text-slate-500">Volume by maintenance domain</p>
+          <div className="brutal-card-static bg-white p-5">
+            <h2 className="font-display text-sm font-extrabold uppercase text-[#111111]">
+              Most Reported Issue Categories
+            </h2>
+            <p className="mb-4 text-xs font-medium text-[#555555]">Volume by maintenance domain</p>
             <div className="h-72">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={categoryData} margin={{ top: 8, right: 16, left: -12, bottom: 20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                   <XAxis
                     dataKey="shortName"
-                    tick={{ fontSize: 11, fill: '#475569' }}
+                    tick={{ fontSize: 11, fill: '#111111' }}
                     interval={0}
                   />
-                  <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#475569' }} />
+                  <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#111111' }} />
                   <Tooltip />
-                  <Bar dataKey="count" name="Complaints" fill="#4f46e5" radius={[6, 6, 0, 0]} />
+                  <Bar
+                    isAnimationActive={false}
+                    dataKey="count"
+                    name="Complaints"
+                    fill="#FFDE59"
+                    stroke="#111111"
+                    strokeWidth={2}
+                    radius={[6, 6, 0, 0]}
+                  />
                 </BarChart>
               </ResponsiveContainer>
             </div>
           </div>
 
           {/* Priority Distribution */}
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="text-sm font-bold text-slate-900">Priority Level Distribution</h2>
-            <p className="mb-4 text-xs text-slate-500">Breakdown by Smart Engine classification</p>
+          <div className="brutal-card-static bg-white p-5">
+            <h2 className="font-display text-sm font-extrabold uppercase text-[#111111]">
+              Priority Level Distribution
+            </h2>
+            <p className="mb-4 text-xs font-medium text-[#555555]">
+              Breakdown by Priority Engine classification
+            </p>
             <div className="h-72">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie
+                    isAnimationActive={false}
                     data={priorityData.filter((d) => d.value > 0)}
                     dataKey="value"
                     nameKey="name"
@@ -136,6 +151,8 @@ export const AnalyticsPage: React.FC = () => {
                     innerRadius={55}
                     outerRadius={90}
                     paddingAngle={3}
+                    stroke="#111111"
+                    strokeWidth={2}
                   >
                     {priorityData
                       .filter((d) => d.value > 0)
@@ -151,11 +168,13 @@ export const AnalyticsPage: React.FC = () => {
           </div>
 
           {/* Building Hotspots */}
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="text-sm font-bold text-slate-900">
+          <div className="brutal-card-static bg-white p-5">
+            <h2 className="font-display text-sm font-extrabold uppercase text-[#111111]">
               Buildings with Highest Complaint Volume
             </h2>
-            <p className="mb-4 text-xs text-slate-500">Total vs unresolved issues per building</p>
+            <p className="mb-4 text-xs font-medium text-[#555555]">
+              Total vs unresolved issues per building
+            </p>
             <div className="h-72">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
@@ -169,23 +188,37 @@ export const AnalyticsPage: React.FC = () => {
                     type="category"
                     dataKey="building"
                     width={130}
-                    tick={{ fontSize: 11, fill: '#334155' }}
+                    tick={{ fontSize: 11, fill: '#111111' }}
                   />
                   <Tooltip />
                   <Legend />
-                  <Bar dataKey="total" name="Total" fill="#102a43" radius={[0, 4, 4, 0]} />
-                  <Bar dataKey="open" name="Active Open" fill="#f97316" radius={[0, 4, 4, 0]} />
+                  <Bar
+                    isAnimationActive={false}
+                    dataKey="total"
+                    name="Total"
+                    fill="#111111"
+                    radius={[0, 4, 4, 0]}
+                  />
+                  <Bar
+                    isAnimationActive={false}
+                    dataKey="open"
+                    name="Active Open"
+                    fill="#FF5757"
+                    radius={[0, 4, 4, 0]}
+                  />
                 </BarChart>
               </ResponsiveContainer>
             </div>
           </div>
 
           {/* 10-Day Trend */}
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="text-sm font-bold text-slate-900">
+          <div className="brutal-card-static bg-white p-5">
+            <h2 className="font-display text-sm font-extrabold uppercase text-[#111111]">
               Reported vs Resolved Trend (Last 10 Days)
             </h2>
-            <p className="mb-4 text-xs text-slate-500">Daily intake and closure velocity</p>
+            <p className="mb-4 text-xs font-medium text-[#555555]">
+              Daily intake and closure velocity
+            </p>
             <div className="h-72">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={dailyTrend} margin={{ top: 8, right: 16, left: -12, bottom: 8 }}>
@@ -195,18 +228,20 @@ export const AnalyticsPage: React.FC = () => {
                   <Tooltip />
                   <Legend />
                   <Area
+                    isAnimationActive={false}
                     type="monotone"
                     dataKey="reported"
                     name="Reported"
-                    stroke="#4f46e5"
-                    fill="#c7d2fe"
+                    stroke="#111111"
+                    fill="#FFDE59"
                   />
                   <Area
+                    isAnimationActive={false}
                     type="monotone"
                     dataKey="resolved"
                     name="Resolved"
-                    stroke="#059669"
-                    fill="#a7f3d0"
+                    stroke="#111111"
+                    fill="#7ED957"
                   />
                 </AreaChart>
               </ResponsiveContainer>
@@ -216,8 +251,8 @@ export const AnalyticsPage: React.FC = () => {
 
         {/* Department Performance & Recurring Hotspots */}
         <div className="grid gap-6 lg:grid-cols-12">
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-7">
-            <h2 className="text-sm font-bold text-slate-900">
+          <div className="brutal-card-static bg-white p-5 lg:col-span-7">
+            <h2 className="font-display text-sm font-extrabold uppercase text-[#111111]">
               Department-Wise Distribution &amp; SLA Performance
             </h2>
             <div className="mt-4 h-64">
@@ -235,14 +270,20 @@ export const AnalyticsPage: React.FC = () => {
                   <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                   <Tooltip />
                   <Legend />
-                  <Bar dataKey="Open" stackId="a" fill="#f97316" />
-                  <Bar dataKey="Resolved" stackId="a" fill="#10b981" radius={[4, 4, 0, 0]} />
+                  <Bar isAnimationActive={false} dataKey="Open" stackId="a" fill="#FF5757" />
+                  <Bar
+                    isAnimationActive={false}
+                    dataKey="Resolved"
+                    stackId="a"
+                    fill="#7ED957"
+                    radius={[4, 4, 0, 0]}
+                  />
                 </BarChart>
               </ResponsiveContainer>
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-5">
+          <div className="brutal-card-static bg-white p-5 lg:col-span-5">
             <h2 className="text-sm font-bold text-slate-900">Recurring Infrastructure Problems</h2>
             <p className="mb-3 text-xs text-slate-500">
               Repeated category + building clusters requiring preventive maintenance
