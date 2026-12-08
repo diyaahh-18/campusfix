@@ -41,7 +41,7 @@ export const LivePriorityPanel: React.FC<LivePriorityPanelProps> = ({
         <div className="flex items-center justify-between border-b-2 border-[#111111] pb-3">
           <div>
             <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#555555]">
-              02 / Real-Time Decision Output
+              Calculated Priority
             </p>
             <h2 className="font-display text-3xl font-extrabold text-[#111111]">
               {livePriority.score}
@@ -50,7 +50,7 @@ export const LivePriorityPanel: React.FC<LivePriorityPanelProps> = ({
           </div>
           {livePriority.safetyOverride && (
             <span className="brutal-sticker -rotate-2 bg-[#FF5757] px-3 py-1 text-[11px] font-extrabold uppercase text-white">
-              Safety Override!
+              Safety Override
             </span>
           )}
         </div>
@@ -76,7 +76,7 @@ export const LivePriorityPanel: React.FC<LivePriorityPanelProps> = ({
 
         <div className="mt-4 rounded-[12px] border-2 border-[#111111] bg-[#FDFBF7] p-3.5">
           <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#111111]">
-            Why This Score?
+            Priority Reasoning
           </p>
           <p className="mt-1 text-xs font-medium leading-relaxed text-[#222222]">
             {livePriority.explanation}
@@ -113,7 +113,7 @@ export const LivePriorityPanel: React.FC<LivePriorityPanelProps> = ({
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 stroke-[2.5] text-[#111111]" aria-hidden="true" />
             <div className="flex-1">
               <p className="font-display text-xs font-extrabold uppercase">
-                Duplicate Radar Triggered! ({duplicates[0].similarityScore}% Match)
+                Possible Duplicate Found ({duplicates[0].similarityScore}% Match)
               </p>
               <p className="mt-1 text-xs font-bold text-[#111111]">
                 Active ticket {duplicates[0].issue.complaintId}: &ldquo;
@@ -159,7 +159,8 @@ export const LivePriorityPanel: React.FC<LivePriorityPanelProps> = ({
           <div className="flex items-center gap-2.5">
             <Flame className="h-5 w-5 text-[#FFDE59]" aria-hidden="true" />
             <span className="text-xs font-bold">
-              Ready for live triage — hit &ldquo;Run Triage &amp; Submit&rdquo; to log and route!
+              Priority updates automatically as you adjust severity, crowd impact, or safety
+              inputs.
             </span>
           </div>
         </div>

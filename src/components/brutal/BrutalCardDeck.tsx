@@ -28,7 +28,7 @@ export const BrutalCardDeck: React.FC = () => {
   const deckCards = [
     {
       title: '5-Factor Priority Engine',
-      badge: 'CORE AI LOGIC',
+      badge: 'SCORING',
       desc: 'Scores Safety (35%), Crowd (20%), Urgency (20%), Impact (15%), & Recurrence (10%) with an automatic Human Safety Override.',
       icon: Brain,
       bg: 'bg-[#FFDE59]',
@@ -36,7 +36,7 @@ export const BrutalCardDeck: React.FC = () => {
       cta: 'Full Report Form',
     },
     {
-      title: 'Duplicate Radar',
+      title: 'Duplicate Detection',
       badge: 'SMART TRIAGE',
       desc: 'Flags matching unresolved complaints by building, category, and keywords before creating noisy duplicate tickets.',
       icon: Radar,
@@ -45,8 +45,8 @@ export const BrutalCardDeck: React.FC = () => {
       cta: 'Student Portal',
     },
     {
-      title: 'Admin Command Deck',
-      badge: 'OPERATIONS',
+      title: 'Admin Operations',
+      badge: 'MANAGEMENT',
       desc: 'Reassign technicians, override priorities with mandatory audit logs, and track department SLA bottlenecks live.',
       icon: ShieldCheck,
       bg: 'bg-[#FF5757] text-white',
@@ -71,7 +71,7 @@ export const BrutalCardDeck: React.FC = () => {
       <div>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight">
-            03 / Platform Power Deck
+            Platform Capabilities
           </h2>
           <div className="flex items-center gap-2">
             <Link
@@ -143,7 +143,7 @@ export const BrutalCardDeck: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#111111] pb-4">
           <div>
             <h2 className="font-display text-xl font-extrabold uppercase">
-              Live Campus Triage Feed ({issues.length} Total)
+              Recent Campus Issues ({issues.length} Total)
             </h2>
             <p className="text-xs font-medium text-[#444444]">
               Click any complaint card to inspect its 5-factor breakdown &amp; audit timeline

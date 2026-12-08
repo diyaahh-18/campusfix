@@ -42,7 +42,7 @@ const QUICK_TEMPLATES: Array<{
   safety: boolean;
 }> = [
   {
-    label: '⚡ Sparking Socket',
+    label: 'Sparking Socket',
     title: 'Sparking wall socket behind smartboard in Block A',
     category: 'Electrical',
     location: 'Academic Block A',
@@ -54,7 +54,7 @@ const QUICK_TEMPLATES: Array<{
     safety: true,
   },
   {
-    label: '🌐 Lab Wi-Fi Dead',
+    label: 'Lab Wi-Fi Outage',
     title: 'Complete internet outage in CS Lab 2 workstations',
     category: 'Internet & IT',
     location: 'Computer Science Lab Wing',
@@ -66,7 +66,7 @@ const QUICK_TEMPLATES: Array<{
     safety: false,
   },
   {
-    label: '🪑 Loose Desk Hinge',
+    label: 'Broken Desk Hinge',
     title: 'Two loose desk writing flaps in Room B105',
     category: 'Classroom & Furniture',
     location: 'Academic Block B',
@@ -196,14 +196,14 @@ export const BrutalSplitStage: React.FC = () => {
             COMPLAINTS.
           </h1>
           <p className="mt-3 max-w-2xl text-base font-medium text-[#222222]">
-            Test our live 5-factor Priority Engine right here: tweak the controls on the left and
-            watch CampusFix score hazards, detect duplicates, and dispatch departments in real time.
+            Submit a campus maintenance issue or adjust the context inputs below to see how
+            CampusFix scores hazards, flags duplicates, and routes tickets to the right team.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-bold uppercase tracking-wider text-[#111111]">
-            Quick Templates:
+            Sample Incidents:
           </span>
           {QUICK_TEMPLATES.map((preset) => (
             <button
@@ -226,10 +226,10 @@ export const BrutalSplitStage: React.FC = () => {
         >
           <div className="flex items-center justify-between border-b-2 border-[#111111] pb-3">
             <h2 className="font-display text-xl font-extrabold uppercase tracking-tight">
-              01 / Interactive Issue Builder
+              Report &amp; Triage an Issue
             </h2>
             <span className="brutal-sticker bg-[#7ED957] px-2.5 py-0.5 text-[11px] font-extrabold uppercase">
-              Live Engine
+              Active
             </span>
           </div>
 
@@ -369,10 +369,10 @@ export const BrutalSplitStage: React.FC = () => {
                 </div>
                 <div>
                   <p className="text-xs font-extrabold uppercase text-[#111111]">
-                    Immediate Safety Threat!
+                    Immediate Safety Hazard
                   </p>
                   <p className="text-[11px] font-medium text-[#444444]">
-                    Forces CRITICAL priority override regardless of score
+                    Escalates complaint to Critical priority regardless of score
                   </p>
                 </div>
               </div>
@@ -424,7 +424,7 @@ export const BrutalSplitStage: React.FC = () => {
               className="brutal-btn flex flex-1 items-center justify-center gap-2 bg-[#FFDE59] px-5 py-3.5 font-display text-sm font-extrabold uppercase tracking-wide text-[#111111] disabled:opacity-60"
             >
               <Zap className="h-4 w-4 fill-[#111111]" aria-hidden="true" />
-              {isSubmitting ? 'Calculating & Saving...' : 'Run Triage & Submit Issue'}
+              {isSubmitting ? 'Submitting...' : 'Submit Issue'}
               <ArrowRight className="h-4 w-4 stroke-[2.5]" aria-hidden="true" />
             </button>
             <Link

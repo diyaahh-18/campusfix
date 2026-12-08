@@ -13,14 +13,14 @@ export const BrutalHeader: React.FC = () => {
 
   const tickerItems = [
     `LIVE CAMPUS OPS: ${metrics.total} TRACKED ISSUES`,
-    `🔥 ${metrics.critical} CRITICAL ACTIVE`,
-    `⚡ ${metrics.highPriority} HIGH PRIORITY`,
-    `✅ ${metrics.resolutionRate}% RESOLUTION RATE`,
-    `⏱️ AVG TURNAROUND: ${formatDurationHours(metrics.avgResolutionHours)}`,
+    `${metrics.critical} CRITICAL ACTIVE`,
+    `${metrics.highPriority} HIGH PRIORITY`,
+    `${metrics.resolutionRate}% RESOLUTION RATE`,
+    `AVG TURNAROUND: ${formatDurationHours(metrics.avgResolutionHours)}`,
     topHotspot
-      ? `📍 TOP HOTSPOT: ${topHotspot.location.toUpperCase()} (${topHotspot.count} REPORTS)`
-      : '📍 ZERO UNRESOLVED HOTSPOTS',
-    '🛡️ SAFETY OVERRIDE ENGINE: ARMED',
+      ? `TOP HOTSPOT: ${topHotspot.location.toUpperCase()} (${topHotspot.count} REPORTS)`
+      : 'ZERO UNRESOLVED HOTSPOTS',
+    'SAFETY OVERRIDE: ARMED',
   ];
 
   return (
@@ -111,7 +111,7 @@ export const BrutalHeader: React.FC = () => {
           {[...tickerItems, ...tickerItems].map((item, idx) => (
             <span key={idx} className="inline-flex items-center gap-3">
               <span>{item}</span>
-              <span className="text-[#FF5757]">★</span>
+              <span className="text-[#FF5757]">/</span>
             </span>
           ))}
         </div>

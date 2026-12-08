@@ -139,7 +139,8 @@ export const AboutPage: React.FC = () => {
                   Transparent 5-Factor Decision Engine
                 </h2>
                 <p className="text-xs font-medium text-[#444444]">
-                  No black-box AI guesswork — every priority score is auditable and explainable.
+                  Every priority score is calculated from weighted operational factors with full
+                  transparency.
                 </p>
               </div>
             </div>

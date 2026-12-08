@@ -615,7 +615,7 @@ export const ReportIssuePage: React.FC = () => {
               <p className="mt-1 leading-relaxed">
                 As you fill out the complaint details, CampusFix evaluates safety risk (35%), people
                 affected (20%), urgency (20%), operational impact (15%), and recurrence (10%) in
-                real time — no black-box guessing.
+                real time using weighted operational criteria.
               </p>
             </div>
           </div>
