@@ -195,11 +195,22 @@ export const AppLayout: React.FC<{ title: string; subtitle?: string; children: R
 
   return (
     <div className="min-h-screen bg-[#FDFBF7] lg:flex">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:border-2 focus:border-[#111111] focus:bg-[#FFDE59] focus:px-4 focus:py-2 focus:text-xs focus:font-extrabold focus:uppercase"
+      >
+        Skip to main content
+      </a>
       <aside className="hidden w-64 shrink-0 lg:block">{sidebarContent}</aside>
 
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div className="fixed inset-0 bg-black/40" onClick={() => setMobileOpen(false)} />
+          <button
+            type="button"
+            aria-label="Close navigation menu"
+            className="fixed inset-0 bg-black/40"
+            onClick={() => setMobileOpen(false)}
+          />
           <aside className="relative z-10 w-64 max-w-[80vw]">{sidebarContent}</aside>
         </div>
       )}
@@ -251,7 +262,9 @@ export const AppLayout: React.FC<{ title: string; subtitle?: string; children: R
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">{children}</main>
+        <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
+          {children}
+        </main>
       </div>
     </div>
   );

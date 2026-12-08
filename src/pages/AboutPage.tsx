@@ -28,7 +28,7 @@ export const AboutPage: React.FC = () => {
     <div className="min-h-screen bg-[#FDFBF7] text-[#111111]">
       <BrutalHeader />
 
-      <main className="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:px-6">
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:px-6">
         {/* Hero Block */}
         <section className="brutal-card-static relative overflow-hidden bg-white p-6 sm:p-10">
           <div className="brutal-sticker mb-4 inline-flex items-center gap-2 bg-[#FFDE59] px-3.5 py-1 text-xs font-extrabold uppercase">

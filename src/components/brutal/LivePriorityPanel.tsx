@@ -1,20 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { AlertTriangle, Building2, CheckCircle2, Clock, Flame } from 'lucide-react';
-import { DuplicateMatch, Issue, PriorityCalculationResult, PriorityLevel } from '../../types/campusfix';
-
-function priorityStickerColors(level: PriorityLevel): string {
-  switch (level) {
-    case 'Critical':
-      return 'bg-[#FF5757] text-white';
-    case 'High':
-      return 'bg-[#FFDE59] text-[#111111]';
-    case 'Medium':
-      return 'bg-[#7CC6FE] text-[#111111]';
-    case 'Low':
-      return 'bg-[#7ED957] text-[#111111]';
-  }
-}
+import { DuplicateMatch, Issue, PriorityCalculationResult } from '../../types/campusfix';
+import { PRIORITY_STYLE_MAP } from '../../utils/theme';
 
 interface LivePriorityPanelProps {
   livePriority: PriorityCalculationResult;
@@ -31,9 +19,7 @@ export const LivePriorityPanel: React.FC<LivePriorityPanelProps> = ({
     <div className="space-y-5 lg:col-span-5" aria-live="polite">
       <div className="brutal-card-static relative bg-white p-5 sm:p-6">
         <div
-          className={`brutal-sticker absolute -right-2 -top-3 rotate-2 px-3.5 py-1 font-display text-xs font-extrabold uppercase ${priorityStickerColors(
-            livePriority.level
-          )}`}
+          className={`brutal-sticker absolute -right-2 -top-3 rotate-2 px-3.5 py-1 font-display text-xs font-extrabold uppercase ${PRIORITY_STYLE_MAP[livePriority.level]}`}
         >
           {livePriority.level} PRIORITY
         </div>

@@ -142,26 +142,26 @@ export const StaffDashboardPage: React.FC = () => {
         {/* Urgent Action Cards */}
         <section className="space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-slate-900">
+            <h2 className="font-display text-base font-extrabold uppercase text-[#111111]">
               Active Work Items (Ranked by Priority Score)
             </h2>
-            <span className="text-xs text-slate-500">{openUrgentQueue.length} open</span>
+            <span className="text-xs font-bold text-[#333333]">{openUrgentQueue.length} open</span>
           </div>
 
           {openUrgentQueue.length === 0 ? (
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-5 text-sm text-emerald-800">
-              All complaints assigned to {activeStaff.department} are resolved!
+            <div className="brutal-card-static bg-[#7ED957] p-5 text-sm font-bold text-[#111111]">
+              All complaints assigned to {activeStaff.department} are resolved.
             </div>
           ) : (
             <div className="grid gap-4 md:grid-cols-2">
               {openUrgentQueue.slice(0, 4).map((item) => (
                 <div
                   key={item.id}
-                  className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+                  className="brutal-card-static flex flex-col justify-between bg-white p-5"
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-bold text-indigo-600">
+                      <span className="font-mono text-xs font-extrabold text-[#111111]">
                         {item.complaintId}
                       </span>
                       <div className="flex items-center gap-2">
@@ -174,19 +174,25 @@ export const StaffDashboardPage: React.FC = () => {
                         <StatusBadge status={item.status} />
                       </div>
                     </div>
-                    <h3 className="mt-2 text-sm font-bold text-slate-900">{item.title}</h3>
-                    <p className="mt-1 line-clamp-2 text-xs text-slate-600">{item.description}</p>
-                    <p className="mt-2 text-xs font-medium text-slate-700">
+                    <h3 className="mt-2 font-display text-sm font-extrabold text-[#111111]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1 line-clamp-2 text-xs font-medium text-[#333333]">
+                      {item.description}
+                    </p>
+                    <p className="mt-2 text-xs font-bold text-[#111111]">
                       Location: {item.location}
                       {item.specificArea ? ` (${item.specificArea})` : ''}
                     </p>
-                    <p className="mt-1 text-[11px] text-slate-500">{item.suggestedResponseSla}</p>
+                    <p className="mt-1 text-[11px] font-medium text-[#333333]">
+                      {item.suggestedResponseSla}
+                    </p>
                   </div>
 
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t-2 border-[#111111]/15 pt-3">
                     <Link
                       to={`/issues/${item.id}`}
-                      className="text-xs font-semibold text-indigo-600 hover:underline"
+                      className="text-xs font-extrabold uppercase text-[#111111] underline"
                     >
                       View Full Context →
                     </Link>
@@ -197,7 +203,7 @@ export const StaffDashboardPage: React.FC = () => {
                         setQuickStatus(item.status === 'In Progress' ? 'Resolved' : 'In Progress');
                         setQuickFeedback(null);
                       }}
-                      className="rounded-lg bg-navy-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-navy-800"
+                      className="brutal-btn bg-[#FFDE59] px-3 py-1.5 text-xs font-extrabold uppercase text-[#111111]"
                     >
                       Quick Update
                     </button>

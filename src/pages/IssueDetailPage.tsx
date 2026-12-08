@@ -118,7 +118,7 @@ export const IssueDetailPage: React.FC = () => {
                   </p>
                   <img
                     src={issue.attachment.fileUrl}
-                    alt={`Evidence photo for ${issue.title}`}
+                    alt={`${issue.title} attachment`}
                     className="max-h-72 rounded-xl border-2 border-[#111111] object-contain"
                   />
                 </div>

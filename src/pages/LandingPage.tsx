@@ -8,7 +8,7 @@ export const LandingPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#FDFBF7] text-[#111111]">
       <BrutalHeader />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <BrutalSplitStage />
         <BrutalCardDeck />
       </main>

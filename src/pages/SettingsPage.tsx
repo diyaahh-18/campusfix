@@ -26,64 +26,68 @@ export const SettingsPage: React.FC = () => {
   };
 
   return (
-    <AppLayout title="Settings & Profile" subtitle="Account context, persistence mode, and engine config">
+    <AppLayout
+      title="Settings & Profile"
+      subtitle="Account context, persistence mode, and engine config"
+    >
       <div className="mx-auto max-w-4xl space-y-6">
         {notice && (
           <div
             role="status"
-            className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800"
+            aria-live="polite"
+            className="brutal-card-static bg-[#7ED957] px-4 py-3 text-sm font-bold text-[#111111]"
           >
             {notice}
           </div>
         )}
 
-        {/* Active User Profile */}
-        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <section className="brutal-card-static bg-white p-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="rounded-xl bg-navy-900 p-3 text-white">
-                <UserIcon className="h-5 w-5" />
+              <div className="rounded-xl border-2 border-[#111111] bg-[#FFDE59] p-3 text-[#111111]">
+                <UserIcon className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <h2 className="text-base font-bold text-slate-900">
-                  {currentUser?.name ?? 'Guest Demo Visitor'}
+                <h2 className="font-display text-base font-extrabold uppercase text-[#111111]">
+                  {currentUser?.name ?? 'Guest Visitor'}
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs font-medium text-[#333333]">
                   {currentUser
                     ? `${currentUser.email} · Role: ${currentUser.role.toUpperCase()}`
-                    : 'No demo persona selected yet'}
+                    : 'Open Guest Mode'}
                 </p>
                 {currentUser?.department && (
-                  <p className="text-xs font-medium text-indigo-600">{currentUser.department}</p>
+                  <p className="text-xs font-extrabold text-[#111111]">{currentUser.department}</p>
                 )}
               </div>
             </div>
             <Link
-              to="/login"
-              className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              to="/demo"
+              className="brutal-btn bg-white px-4 py-2 text-xs font-extrabold uppercase text-[#111111]"
             >
-              Switch Demo Persona
+              Switch Account
             </Link>
           </div>
         </section>
 
-        {/* Data Persistence & Demo Controls */}
-        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
+        <section className="brutal-card-static space-y-4 bg-white p-6">
           <div className="flex items-center gap-2.5">
-            <Database className="h-5 w-5 text-indigo-600" />
-            <h2 className="text-base font-bold text-slate-900">Data Persistence Mode</h2>
+            <Database className="h-5 w-5 text-[#111111]" aria-hidden="true" />
+            <h2 className="font-display text-base font-extrabold uppercase text-[#111111]">
+              Data Persistence Mode
+            </h2>
           </div>
 
-          <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
-            <p className="font-semibold text-slate-900">
+          <div className="rounded-lg border-2 border-[#111111] bg-[#FDFBF7] p-4 text-sm text-[#111111]">
+            <p className="font-extrabold">
               Active Storage:{' '}
               {isDemoMode
                 ? 'Local Demo Mode (Browser localStorage)'
                 : 'Supabase PostgreSQL Connected'}
             </p>
-            <p className="mt-1 text-xs leading-relaxed text-slate-600">
+            <p className="mt-1 text-xs font-medium leading-relaxed text-[#333333]">
               {isDemoMode
-                ? 'Supabase credentials are not configured in this deployment, so CampusFix operates in full-featured Local Demo Mode. All complaints, status updates, and analytics persist in your browser across page refreshes, but are local to your browser session rather than shared across devices.'
+                ? 'Complaints, status updates, and analytics persist in your browser across page refreshes locally.'
                 : 'Connected to Supabase PostgreSQL with Row Level Security policies enabled.'}
             </p>
           </div>
@@ -92,27 +96,26 @@ export const SettingsPage: React.FC = () => {
             <button
               type="button"
               onClick={handleExportJson}
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              className="brutal-btn inline-flex items-center gap-2 bg-[#FFDE59] px-4 py-2 text-xs font-extrabold uppercase text-[#111111]"
             >
-              <Download className="h-4 w-4" />
+              <Download className="h-4 w-4" aria-hidden="true" />
               Export Issues JSON ({issues.length})
             </button>
             <button
               type="button"
               onClick={handleResetDemo}
-              className="inline-flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-xs font-semibold text-red-700 hover:bg-red-100"
+              className="brutal-btn inline-flex items-center gap-2 bg-[#FF5757] px-4 py-2 text-xs font-extrabold uppercase text-white"
             >
-              <RotateCcw className="h-4 w-4" />
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
               Reset Demo Dataset
             </button>
           </div>
         </section>
 
-        {/* Priority Engine Transparency */}
-        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
+        <section className="brutal-card-static space-y-4 bg-white p-6">
           <div className="flex items-center gap-2.5">
-            <Sliders className="h-5 w-5 text-indigo-600" />
-            <h2 className="text-base font-bold text-slate-900">
+            <Sliders className="h-5 w-5 text-[#111111]" aria-hidden="true" />
+            <h2 className="font-display text-base font-extrabold uppercase text-[#111111]">
               Priority Engine Scoring Specification
             </h2>
           </div>
@@ -126,15 +129,15 @@ export const SettingsPage: React.FC = () => {
             ].map((w) => (
               <div
                 key={w.name}
-                className="flex items-center justify-between rounded-lg border border-slate-200 px-3.5 py-2.5 text-xs"
+                className="flex items-center justify-between rounded-lg border-2 border-[#111111] bg-[#FDFBF7] px-3.5 py-2.5 text-xs"
               >
-                <span className="font-medium text-slate-700">{w.name}</span>
-                <span className="font-bold text-indigo-600">{w.weight}</span>
+                <span className="font-bold text-[#111111]">{w.name}</span>
+                <span className="font-extrabold text-[#111111]">{w.weight}</span>
               </div>
             ))}
           </div>
-          <div className="flex items-start gap-2.5 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">
-            <Shield className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" />
+          <div className="flex items-start gap-2.5 rounded-lg border-2 border-[#111111] bg-[#FDFBF7] p-3 text-xs font-medium text-[#222222]">
+            <Shield className="mt-0.5 h-4 w-4 shrink-0 text-[#111111]" aria-hidden="true" />
             <span>
               Thresholds: 80–100 Critical · 60–79 High · 35–59 Medium · 0–34 Low. Any immediate
               human safety threat triggers Critical override.

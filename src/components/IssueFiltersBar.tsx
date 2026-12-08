@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Search, RotateCcw } from 'lucide-react';
+import { RotateCcw, Search } from 'lucide-react';
 import {
   ALL_PRIORITY_LEVELS,
   ALL_STATUSES,
@@ -35,10 +35,6 @@ export const IssueFiltersBar: React.FC<IssueFiltersBarProps> = ({
   const debouncedSearch = useDebounce(searchText, 180);
 
   useEffect(() => {
-    setSearchText(filters.search);
-  }, [filters.search]);
-
-  useEffect(() => {
     if (debouncedSearch !== filters.search) {
       onChange({ ...filters, search: debouncedSearch });
     }
@@ -61,7 +57,7 @@ export const IssueFiltersBar: React.FC<IssueFiltersBarProps> = ({
             Search complaints
           </label>
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#444444]"
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#333333]"
             aria-hidden="true"
           />
           <input
@@ -70,7 +66,7 @@ export const IssueFiltersBar: React.FC<IssueFiltersBarProps> = ({
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
             placeholder="Search ID, title, building, reporter..."
-            className="brutal-input w-full py-2 pl-9 pr-3 text-sm text-[#111111]"
+            className="brutal-input w-full py-2 pl-9 pr-3 text-sm font-medium text-[#111111]"
           />
         </div>
 
@@ -84,7 +80,7 @@ export const IssueFiltersBar: React.FC<IssueFiltersBarProps> = ({
             onChange={(e) =>
               onChange({ ...filters, status: e.target.value as IssueFilters['status'] })
             }
-            className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            className="brutal-input w-full px-2.5 py-2 text-xs font-bold text-[#111111]"
           >
             <option value="All">All Statuses</option>
             {ALL_STATUSES.map((s) => (
@@ -105,7 +101,7 @@ export const IssueFiltersBar: React.FC<IssueFiltersBarProps> = ({
             onChange={(e) =>
               onChange({ ...filters, priority: e.target.value as IssueFilters['priority'] })
             }
-            className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            className="brutal-input w-full px-2.5 py-2 text-xs font-bold text-[#111111]"
           >
             <option value="All">All Priorities</option>
             {ALL_PRIORITY_LEVELS.map((p) => (
@@ -126,7 +122,7 @@ export const IssueFiltersBar: React.FC<IssueFiltersBarProps> = ({
             onChange={(e) =>
               onChange({ ...filters, category: e.target.value as IssueFilters['category'] })
             }
-            className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            className="brutal-input w-full px-2.5 py-2 text-xs font-bold text-[#111111]"
           >
             <option value="All">All Categories</option>
             {ISSUE_CATEGORIES.map((c) => (
@@ -147,7 +143,7 @@ export const IssueFiltersBar: React.FC<IssueFiltersBarProps> = ({
             onChange={(e) =>
               onChange({ ...filters, dateRange: e.target.value as IssueFilters['dateRange'] })
             }
-            className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            className="brutal-input w-full px-2.5 py-2 text-xs font-bold text-[#111111]"
           >
             <option value="all">All Dates</option>
             <option value="24h">Last 24 Hours</option>
@@ -173,7 +169,7 @@ export const IssueFiltersBar: React.FC<IssueFiltersBarProps> = ({
                     department: e.target.value as IssueFilters['department'],
                   })
                 }
-                className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-700 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="brutal-input px-2.5 py-1.5 text-xs font-bold text-[#111111]"
               >
                 <option value="All">All Departments</option>
                 {DEPARTMENTS.map((d) => (
@@ -193,7 +189,7 @@ export const IssueFiltersBar: React.FC<IssueFiltersBarProps> = ({
               id="filter-building"
               value={filters.location}
               onChange={(e) => onChange({ ...filters, location: e.target.value })}
-              className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-700 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+              className="brutal-input px-2.5 py-1.5 text-xs font-bold text-[#111111]"
             >
               <option value="All">All Buildings</option>
               {CAMPUS_BUILDINGS.map((b) => (
@@ -208,8 +204,11 @@ export const IssueFiltersBar: React.FC<IssueFiltersBarProps> = ({
         {hasActiveFilters && (
           <button
             type="button"
-            onClick={() => onChange(DEFAULT_FILTERS)}
-            className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-indigo-600 hover:bg-indigo-50"
+            onClick={() => {
+              setSearchText('');
+              onChange(DEFAULT_FILTERS);
+            }}
+            className="brutal-btn inline-flex items-center gap-1.5 bg-[#FFDE59] px-3 py-1.5 text-xs font-extrabold uppercase text-[#111111]"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Reset Filters

@@ -28,12 +28,12 @@ export const MyComplaintsPage: React.FC = () => {
     >
       <div className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-slate-600">
+          <p className="text-sm font-medium text-[#222222]">
             Track status transitions, priority explanations, and staff resolution notes.
           </p>
           <Link
             to="/report"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-navy-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-navy-800"
+            className="brutal-btn inline-flex items-center gap-1.5 bg-[#FF5757] px-3.5 py-2 text-xs font-extrabold uppercase text-white"
           >
             <PlusCircle className="h-4 w-4" aria-hidden="true" />
             New Complaint

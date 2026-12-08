@@ -125,50 +125,50 @@ export const AdminDashboardPage: React.FC = () => {
 
         {/* Department Workload & Recurring Problems */}
         <div className="grid gap-6 lg:grid-cols-12">
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-7">
-            <div className="mb-4 flex items-center justify-between">
+          <div className="brutal-card-static bg-white p-5 lg:col-span-7">
+            <div className="mb-4 flex items-center justify-between border-b-2 border-[#111111] pb-3">
               <div>
-                <h2 className="text-base font-bold text-slate-900">Department Workload</h2>
-                <p className="text-xs text-slate-500">
+                <h2 className="font-display text-base font-extrabold uppercase text-[#111111]">
+                  Department Workload
+                </h2>
+                <p className="text-xs font-medium text-[#333333]">
                   Live open backlog, high-priority load, and turnaround vs SLA
                 </p>
               </div>
               <Link
                 to="/analytics"
-                className="text-xs font-semibold text-indigo-600 hover:underline"
+                className="text-xs font-extrabold uppercase text-[#111111] underline"
               >
                 Full Analytics →
               </Link>
             </div>
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-slate-200 text-left text-xs">
+              <table className="min-w-full divide-y-2 divide-[#111111] text-left text-xs">
                 <thead>
-                  <tr className="text-slate-500">
-                    <th className="py-2 pr-3 font-semibold">Department</th>
-                    <th className="px-3 py-2 font-semibold">Open</th>
-                    <th className="px-3 py-2 font-semibold">Crit/High</th>
-                    <th className="px-3 py-2 font-semibold">Resolved</th>
-                    <th className="pl-3 py-2 font-semibold">Avg Time</th>
+                  <tr className="text-[#111111]">
+                    <th className="py-2 pr-3 font-extrabold uppercase">Department</th>
+                    <th className="px-3 py-2 font-extrabold uppercase">Open</th>
+                    <th className="px-3 py-2 font-extrabold uppercase">Crit/High</th>
+                    <th className="px-3 py-2 font-extrabold uppercase">Resolved</th>
+                    <th className="pl-3 py-2 font-extrabold uppercase">Avg Time</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-[#111111]/15">
                   {workload.map((row) => (
                     <tr key={row.department}>
-                      <td className="py-2.5 pr-3 font-semibold text-slate-800">
-                        {row.department}
-                      </td>
-                      <td className="px-3 py-2.5 font-semibold text-indigo-600">{row.open}</td>
+                      <td className="py-2.5 pr-3 font-bold text-[#111111]">{row.department}</td>
+                      <td className="px-3 py-2.5 font-extrabold text-[#111111]">{row.open}</td>
                       <td className="px-3 py-2.5">
                         {row.criticalOrHigh > 0 ? (
-                          <span className="inline-flex items-center rounded-full bg-red-50 px-2 py-0.5 font-semibold text-red-700">
+                          <span className="inline-flex items-center rounded-full border-2 border-[#111111] bg-[#FF5757] px-2 py-0.5 font-extrabold text-white">
                             {row.criticalOrHigh}
                           </span>
                         ) : (
-                          <span className="text-slate-400">0</span>
+                          <span className="font-medium text-[#333333]">0</span>
                         )}
                       </td>
-                      <td className="px-3 py-2.5 text-emerald-700">{row.resolved}</td>
-                      <td className="pl-3 py-2.5 text-slate-600">
+                      <td className="px-3 py-2.5 font-extrabold text-[#14532D]">{row.resolved}</td>
+                      <td className="pl-3 py-2.5 font-medium text-[#333333]">
                         {formatDurationHours(row.avgResolutionHours)}
                       </td>
                     </tr>
@@ -179,31 +179,35 @@ export const AdminDashboardPage: React.FC = () => {
           </div>
 
           {/* Recurring Hotspots */}
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-5">
-            <div className="mb-4 flex items-center gap-2">
-              <div className="rounded-lg bg-amber-50 p-2 text-amber-600">
+          <div className="brutal-card-static bg-white p-5 lg:col-span-5">
+            <div className="mb-4 flex items-center gap-2 border-b-2 border-[#111111] pb-3">
+              <div className="rounded-lg border-2 border-[#111111] bg-[#FFDE59] p-2 text-[#111111]">
                 <Repeat className="h-4 w-4" aria-hidden="true" />
               </div>
               <div>
-                <h2 className="text-base font-bold text-slate-900">Recurring Problem Hotspots</h2>
-                <p className="text-xs text-slate-500">
+                <h2 className="font-display text-base font-extrabold uppercase text-[#111111]">
+                  Recurring Problem Hotspots
+                </h2>
+                <p className="text-xs font-medium text-[#333333]">
                   Buildings with repeated complaints in the same category
                 </p>
               </div>
             </div>
 
             {hotspots.length === 0 ? (
-              <p className="text-xs text-slate-500">No recurring clusters detected yet.</p>
+              <p className="text-xs font-medium text-[#333333]">
+                No recurring clusters detected yet.
+              </p>
             ) : (
               <ul className="space-y-3">
                 {hotspots.map((spot) => (
                   <li
                     key={spot.key}
-                    className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50/70 p-3"
+                    className="flex items-center justify-between gap-3 rounded-lg border-2 border-[#111111] bg-[#FDFBF7] p-3"
                   >
                     <div>
-                      <p className="text-xs font-bold text-slate-900">{spot.location}</p>
-                      <p className="text-[11px] text-slate-600">
+                      <p className="text-xs font-extrabold text-[#111111]">{spot.location}</p>
+                      <p className="text-[11px] font-medium text-[#333333]">
                         {spot.category} · {spot.count} reports ({spot.unresolvedCount} active)
                       </p>
                     </div>
@@ -214,8 +218,8 @@ export const AdminDashboardPage: React.FC = () => {
             )}
 
             {metrics.critical > 0 && (
-              <div className="mt-4 flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-800">
-                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
+              <div className="mt-4 flex items-start gap-2.5 rounded-lg border-2 border-[#111111] bg-[#FF5757] p-3 text-xs font-bold text-white">
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>
                   <strong>{metrics.critical}</strong> active critical complaint(s) require immediate
                   dispatch verification.
@@ -228,10 +232,12 @@ export const AdminDashboardPage: React.FC = () => {
         {/* All Issues Queue */}
         <section className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-base font-bold text-slate-900">
+            <h2 className="font-display text-base font-extrabold uppercase text-[#111111]">
               All Campus Complaints ({sortedIssues.length})
             </h2>
-            <span className="text-xs text-slate-500">Sorted by Priority Score (highest first)</span>
+            <span className="text-xs font-bold text-[#333333]">
+              Sorted by Priority Score (highest first)
+            </span>
           </div>
           <IssueFiltersBar filters={filters} onChange={setFilters} />
           <IssuesTable issues={sortedIssues} actionLabel="Manage" />

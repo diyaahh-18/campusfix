@@ -1,7 +1,10 @@
 # CampusFix — Intelligent Campus Issue Reporting & Resolution System
 
 **Tagline:** *Report. Prioritize. Resolve. Improve.*  
-**Category:** Intelligent Campus Operations & Facility Management SaaS
+**Category:** Intelligent Campus Operations & Facility Management SaaS  
+**Live Deployment:** https://campusfix-diya17.vercel.app/  
+**GitHub Repository:** https://github.com/diyaahh-18/campusfix  
+**XML Sitemap:** https://campusfix-diya17.vercel.app/sitemap.xml
 
 ---
 
@@ -115,9 +118,9 @@ npm test
 
 Full verification commands:
 ```bash
-npm run lint     # Strict TypeScript type-check (tsc --noEmit)
-npm test         # Runs Vitest suite (priority engine, RBAC, auth, sanitization, timeouts, persistence)
-npm run build    # Type-checks and builds production bundle into dist/
+npm run lint     # Strict TypeScript type-check + ESLint (react-hooks + jsx-a11y)
+npm test         # Runs all 22 unit & UI integration tests in Vitest
+npm run build    # Type-checks and builds code-split production bundle into dist/
 ```
 
 ---

@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Bolt, Plus, Users, ShieldCheck, BarChart3, Wrench, Info } from 'lucide-react';
 import { useCampusFix } from '../../context/CampusFixContext';
 import { computeDashboardMetrics, computeRecurringHotspots } from '../../engine/analyticsEngine';
@@ -7,6 +7,7 @@ import { formatDurationHours } from '../../utils/formatters';
 
 export const BrutalHeader: React.FC = () => {
   const { currentUser, issues } = useCampusFix();
+  const { pathname } = useLocation();
   const metrics = useMemo(() => computeDashboardMetrics(issues), [issues]);
   const hotspots = useMemo(() => computeRecurringHotspots(issues), [issues]);
   const topHotspot = hotspots[0];
@@ -25,6 +26,12 @@ export const BrutalHeader: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-40 bg-[#FDFBF7]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:border-2 focus:border-[#111111] focus:bg-[#FFDE59] focus:px-4 focus:py-2 focus:text-xs focus:font-extrabold focus:uppercase"
+      >
+        Skip to main content
+      </a>
       {/* Bold Top Bar */}
       <div className="border-b-2 border-[#111111] px-4 py-3 sm:px-6">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
@@ -49,41 +56,29 @@ export const BrutalHeader: React.FC = () => {
             aria-label="Primary navigation"
             className="hidden items-center gap-2 lg:flex"
           >
-            <Link
-              to="/student"
-              className="brutal-btn inline-flex items-center gap-1.5 bg-white px-3 py-1.5 text-xs font-bold text-[#111111]"
-            >
-              <Users className="h-3.5 w-3.5" />
-              Student
-            </Link>
-            <Link
-              to="/staff"
-              className="brutal-btn inline-flex items-center gap-1.5 bg-white px-3 py-1.5 text-xs font-bold text-[#111111]"
-            >
-              <Wrench className="h-3.5 w-3.5" />
-              Staff
-            </Link>
-            <Link
-              to="/admin"
-              className="brutal-btn inline-flex items-center gap-1.5 bg-white px-3 py-1.5 text-xs font-bold text-[#111111]"
-            >
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Admin
-            </Link>
-            <Link
-              to="/analytics"
-              className="brutal-btn inline-flex items-center gap-1.5 bg-white px-3 py-1.5 text-xs font-bold text-[#111111]"
-            >
-              <BarChart3 className="h-3.5 w-3.5" />
-              Analytics
-            </Link>
-            <Link
-              to="/about"
-              className="brutal-btn inline-flex items-center gap-1.5 bg-white px-3 py-1.5 text-xs font-bold text-[#111111]"
-            >
-              <Info className="h-3.5 w-3.5" />
-              About Us
-            </Link>
+            {[
+              { to: '/student', label: 'Student', icon: Users },
+              { to: '/staff', label: 'Staff', icon: Wrench },
+              { to: '/admin', label: 'Admin', icon: ShieldCheck },
+              { to: '/analytics', label: 'Analytics', icon: BarChart3 },
+              { to: '/about', label: 'About Us', icon: Info },
+            ].map((item) => {
+              const Icon = item.icon;
+              const isCurrent = pathname === item.to;
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  aria-current={isCurrent ? 'page' : undefined}
+                  className={`brutal-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-[#111111] ${
+                    isCurrent ? 'bg-[#FFDE59]' : 'bg-white'
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
 
           {/* High-Contrast CTA & Account */}

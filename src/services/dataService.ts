@@ -1,5 +1,4 @@
 import { DEMO_USERS } from '../constants/campus';
-import { buildSeedData } from '../data/seedData';
 import { detectPotentialDuplicates } from '../engine/duplicateDetector';
 import { calculatePriority } from '../engine/priorityEngine';
 import {
@@ -12,117 +11,22 @@ import {
   User,
 } from '../types/campusfix';
 import { generateComplaintId, isSafeImageUrl, sanitizeText } from '../utils/formatters';
+import {
+  loadSavedUser,
+  loadStore,
+  PersistedStore,
+  resetStoreToDemoSeed,
+  saveCurrentUser,
+  saveStore,
+} from './storageRepository';
 
-const STORAGE_KEYS = {
-  ISSUES: 'campusfix_issues_v1',
-  UPDATES: 'campusfix_updates_v1',
-  CURRENT_USER: 'campusfix_current_user_v1',
-  SEED_VERSION: 'campusfix_seed_version_v1',
-} as const;
-
-const CURRENT_SEED_VERSION = '2026-12-v1';
+export type { PersistedStore };
+export { loadSavedUser, loadStore, resetStoreToDemoSeed, saveCurrentUser, saveStore };
 
 export function isSupabaseConfigured(): boolean {
   const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
   const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
   return Boolean(url && key && url.startsWith('http') && key.length > 10);
-}
-
-export interface PersistedStore {
-  issues: Issue[];
-  updates: IssueUpdate[];
-}
-
-function getSafeStorage(): Storage | null {
-  try {
-    if (typeof window !== 'undefined' && window.localStorage) {
-      return window.localStorage;
-    }
-  } catch {
-    return null;
-  }
-  return null;
-}
-
-let memoryFallbackStore: PersistedStore | null = null;
-
-export function loadStore(): PersistedStore {
-  const storage = getSafeStorage();
-  if (!storage) {
-    if (!memoryFallbackStore) {
-      memoryFallbackStore = buildSeedData();
-    }
-    return memoryFallbackStore;
-  }
-
-  try {
-    const version = storage.getItem(STORAGE_KEYS.SEED_VERSION);
-    const rawIssues = storage.getItem(STORAGE_KEYS.ISSUES);
-    const rawUpdates = storage.getItem(STORAGE_KEYS.UPDATES);
-
-    if (version === CURRENT_SEED_VERSION && rawIssues && rawUpdates) {
-      const parsedIssues = JSON.parse(rawIssues) as Issue[];
-      const parsedUpdates = JSON.parse(rawUpdates) as IssueUpdate[];
-      if (
-        Array.isArray(parsedIssues) &&
-        Array.isArray(parsedUpdates) &&
-        parsedIssues.every((i) => i && typeof i.id === 'string' && typeof i.title === 'string')
-      ) {
-        return { issues: parsedIssues, updates: parsedUpdates };
-      }
-    }
-  } catch {
-    // Corrupted local storage falls back cleanly to fresh seed data
-  }
-
-  const seeded = buildSeedData();
-  saveStore(seeded);
-  return seeded;
-}
-
-export function saveStore(store: PersistedStore): void {
-  const storage = getSafeStorage();
-  if (!storage) {
-    memoryFallbackStore = store;
-    return;
-  }
-  try {
-    storage.setItem(STORAGE_KEYS.SEED_VERSION, CURRENT_SEED_VERSION);
-    storage.setItem(STORAGE_KEYS.ISSUES, JSON.stringify(store.issues));
-    storage.setItem(STORAGE_KEYS.UPDATES, JSON.stringify(store.updates));
-  } catch {
-    // Ignore storage quota errors gracefully
-  }
-}
-
-export function resetStoreToDemoSeed(): PersistedStore {
-  const seeded = buildSeedData();
-  saveStore(seeded);
-  return seeded;
-}
-
-export function loadSavedUser(): User | null {
-  const storage = getSafeStorage();
-  if (!storage) return null;
-  try {
-    const raw = storage.getItem(STORAGE_KEYS.CURRENT_USER);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as User;
-    const matched = DEMO_USERS.find((u) => u.id === parsed.id);
-    return matched ?? parsed;
-  } catch {
-    return null;
-  }
-}
-
-export function saveCurrentUser(user: User | null): void {
-  const storage = getSafeStorage();
-  if (!storage) return;
-  if (!user) {
-    storage.removeItem(STORAGE_KEYS.CURRENT_USER);
-    return;
-  }
-  storage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(user));
 }
 
 export class AuthorizationError extends Error {

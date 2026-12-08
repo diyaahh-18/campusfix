@@ -12,6 +12,7 @@ import {
 import { useCampusFix } from '../../context/CampusFixContext';
 import { PriorityLevel } from '../../types/campusfix';
 import { formatRelativeTime } from '../../utils/formatters';
+import { PRIORITY_STYLE_MAP } from '../../utils/theme';
 
 export const BrutalCardDeck: React.FC = () => {
   const { issues } = useCampusFix();
@@ -179,15 +180,7 @@ export const BrutalCardDeck: React.FC = () => {
                     {issue.complaintId}
                   </span>
                   <span
-                    className={`rounded-full border-2 border-[#111111] px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${
-                      issue.priorityLevel === 'Critical'
-                        ? 'bg-[#FF5757] text-white'
-                        : issue.priorityLevel === 'High'
-                        ? 'bg-[#FFDE59] text-[#111111]'
-                        : issue.priorityLevel === 'Medium'
-                        ? 'bg-[#7CC6FE] text-[#111111]'
-                        : 'bg-[#7ED957] text-[#111111]'
-                    }`}
+                    className={`rounded-full border-2 border-[#111111] px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${PRIORITY_STYLE_MAP[issue.priorityLevel]}`}
                   >
                     {issue.priorityLevel} · {issue.priorityScore}
                   </span>

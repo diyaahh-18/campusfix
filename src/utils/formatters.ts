@@ -1,17 +1,30 @@
-import { IssueStatus, PriorityLevel } from '../types/campusfix';
+function stripControlChars(value: string): string {
+  let out = '';
+  for (let i = 0; i < value.length; i++) {
+    const code = value.charCodeAt(i);
+    if ((code >= 32 && code !== 127) || code === 9 || code === 10 || code === 13) {
+      out += value[i];
+    }
+  }
+  return out;
+}
 
+/**
+ * Strips control characters, HTML angle brackets, and unsafe URI schemes
+ * to prevent injection/XSS in stored user text.
+ */
 export function sanitizeText(input: string): string {
   if (typeof input !== 'string') return '';
-  return input
-    // Strip ASCII control characters except standard newlines/tabs
-    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
-    // Strip angle brackets to prevent HTML tag injection
+  return stripControlChars(input)
     .replace(/[<>]/g, '')
-    // Neutralize dangerous URI schemes if pasted in text
     .replace(/\b(javascript|vbscript):/gi, '')
     .trim();
 }
 
+/**
+ * Validates that an image URL is either a safe base64 image data URI
+ * (JPG/PNG/WEBP) or an HTTPS URL.
+ */
 export function isSafeImageUrl(url: string): boolean {
   if (typeof url !== 'string' || !url.trim()) return false;
   const trimmed = url.trim();
@@ -71,36 +84,4 @@ export function formatDurationHours(hours: number | null): string {
   if (hours < 1) return `${Math.round(hours * 60)}m`;
   if (hours < 24) return `${hours.toFixed(1)}h`;
   return `${(hours / 24).toFixed(1)}d`;
-}
-
-export function getPriorityBadgeClasses(level: PriorityLevel): string {
-  switch (level) {
-    case 'Critical':
-      return 'bg-red-50 text-red-700 border-red-200 ring-red-600/10';
-    case 'High':
-      return 'bg-orange-50 text-orange-700 border-orange-200 ring-orange-600/10';
-    case 'Medium':
-      return 'bg-amber-50 text-amber-800 border-amber-200 ring-amber-600/10';
-    case 'Low':
-      return 'bg-emerald-50 text-emerald-700 border-emerald-200 ring-emerald-600/10';
-  }
-}
-
-export function getStatusBadgeClasses(status: IssueStatus): string {
-  switch (status) {
-    case 'Submitted':
-      return 'bg-slate-100 text-slate-700 border-slate-200';
-    case 'Under Review':
-      return 'bg-indigo-50 text-indigo-700 border-indigo-200';
-    case 'Assigned':
-      return 'bg-sky-50 text-sky-700 border-sky-200';
-    case 'In Progress':
-      return 'bg-blue-50 text-blue-700 border-blue-200';
-    case 'Resolved':
-      return 'bg-emerald-50 text-emerald-700 border-emerald-200';
-    case 'Reopened':
-      return 'bg-amber-50 text-amber-800 border-amber-200';
-    case 'Rejected':
-      return 'bg-rose-50 text-rose-700 border-rose-200';
-  }
 }
