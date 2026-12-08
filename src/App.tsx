@@ -80,12 +80,15 @@ const AppRoutes: React.FC = () => {
     <Suspense fallback={<RouteLoadingFallback />}>
       <Routes>
         <Route path="/" element={<LandingPage />} />
+        <Route path="/home" element={<LandingPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/demo" element={<LoginPage />} />
         <Route path="/guest" element={<LoginPage />} />
         <Route path="/signup" element={<LoginPage />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/legal" element={<LegalPage doc="privacy" />} />
         <Route path="/legal/privacy" element={<LegalPage doc="privacy" />} />
+        <Route path="/legal/privacy-notice" element={<LegalPage doc="privacy" />} />
         <Route path="/legal/terms" element={<LegalPage doc="terms" />} />
         <Route path="/privacy" element={<LegalPage doc="privacy" />} />
         <Route path="/terms" element={<LegalPage doc="terms" />} />
