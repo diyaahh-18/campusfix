@@ -1,4 +1,4 @@
-import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { DEMO_USERS } from '../constants/campus';
 import { DepartmentName, User, UserRole } from '../types/campusfix';
 import { sanitizeText } from '../utils/formatters';
@@ -14,12 +14,13 @@ interface StoredLocalAccount {
 
 let cachedClient: SupabaseClient | null | undefined;
 
-export function getSupabaseClient(): SupabaseClient | null {
+export async function getSupabaseClient(): Promise<SupabaseClient | null> {
   if (cachedClient !== undefined) return cachedClient;
   if (!isSupabaseConfigured()) {
     cachedClient = null;
     return null;
   }
+  const { createClient } = await import('@supabase/supabase-js');
   const url = import.meta.env.VITE_SUPABASE_URL as string;
   const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
   cachedClient = createClient(url, key);
@@ -108,7 +109,7 @@ export async function signUpWithEmail(params: SignUpParams): Promise<{
     throw new Error('Password must be at least 6 characters.');
   }
 
-  const supabase = getSupabaseClient();
+  const supabase = await getSupabaseClient();
   if (supabase) {
     const { data, error } = await withTimeout(
       supabase.auth.signUp({
@@ -187,7 +188,7 @@ export async function signInWithEmail(email: string, password: string): Promise<
     throw new Error('Please enter both email and password.');
   }
 
-  const supabase = getSupabaseClient();
+  const supabase = await getSupabaseClient();
   if (supabase) {
     const { data, error } = await withTimeout(
       supabase.auth.signInWithPassword({
@@ -238,7 +239,7 @@ export async function signInWithEmail(email: string, password: string): Promise<
 }
 
 export async function restoreAuthSession(): Promise<User | null> {
-  const supabase = getSupabaseClient();
+  const supabase = await getSupabaseClient();
   if (supabase) {
     try {
       const { data } = await withTimeout(supabase.auth.getSession(), 8000);
@@ -267,7 +268,7 @@ export async function restoreAuthSession(): Promise<User | null> {
 }
 
 export async function signOutUser(): Promise<void> {
-  const supabase = getSupabaseClient();
+  const supabase = await getSupabaseClient();
   if (supabase) {
     await withTimeout(supabase.auth.signOut(), 6000).catch(() => undefined);
   }
