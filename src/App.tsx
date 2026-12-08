@@ -2,19 +2,40 @@ import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { CampusFixProvider, useCampusFix } from './context/CampusFixContext';
-import { AboutPage } from './pages/AboutPage';
-import { AdminDashboardPage } from './pages/AdminDashboardPage';
-import { IssueDetailPage } from './pages/IssueDetailPage';
 import { LandingPage } from './pages/LandingPage';
-import { LoginPage } from './pages/LoginPage';
-import { MyComplaintsPage } from './pages/MyComplaintsPage';
-import { ReportIssuePage } from './pages/ReportIssuePage';
-import { SettingsPage } from './pages/SettingsPage';
-import { StaffDashboardPage } from './pages/StaffDashboardPage';
-import { StudentDashboardPage } from './pages/StudentDashboardPage';
 
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
+const AdminDashboardPage = lazy(() =>
+  import('./pages/AdminDashboardPage').then((m) => ({ default: m.AdminDashboardPage }))
+);
 const AnalyticsPage = lazy(() =>
-  import('./pages/AnalyticsPage').then((mod) => ({ default: mod.AnalyticsPage }))
+  import('./pages/AnalyticsPage').then((m) => ({ default: m.AnalyticsPage }))
+);
+const IssueDetailPage = lazy(() =>
+  import('./pages/IssueDetailPage').then((m) => ({ default: m.IssueDetailPage }))
+);
+const LegalPage = lazy(() =>
+  import('./pages/LegalPage').then((m) => ({ default: m.LegalPage }))
+);
+const LoginPage = lazy(() =>
+  import('./pages/LoginPage').then((m) => ({ default: m.LoginPage }))
+);
+const MyComplaintsPage = lazy(() =>
+  import('./pages/MyComplaintsPage').then((m) => ({ default: m.MyComplaintsPage }))
+);
+const ReportIssuePage = lazy(() =>
+  import('./pages/ReportIssuePage').then((m) => ({ default: m.ReportIssuePage }))
+);
+const SettingsPage = lazy(() =>
+  import('./pages/SettingsPage').then((m) => ({ default: m.SettingsPage }))
+);
+const StaffDashboardPage = lazy(() =>
+  import('./pages/StaffDashboardPage').then((m) => ({ default: m.StaffDashboardPage }))
+);
+const StudentDashboardPage = lazy(() =>
+  import('./pages/StudentDashboardPage').then((m) => ({ default: m.StudentDashboardPage }))
 );
 
 const RouteLoadingFallback: React.FC = () => (
@@ -62,7 +83,12 @@ const AppRoutes: React.FC = () => {
         <Route path="/about" element={<AboutPage />} />
         <Route path="/demo" element={<LoginPage />} />
         <Route path="/guest" element={<LoginPage />} />
+        <Route path="/signup" element={<LoginPage />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/legal/privacy" element={<LegalPage doc="privacy" />} />
+        <Route path="/legal/terms" element={<LegalPage doc="terms" />} />
+        <Route path="/privacy" element={<LegalPage doc="privacy" />} />
+        <Route path="/terms" element={<LegalPage doc="terms" />} />
         <Route path="/student" element={<StudentDashboardPage />} />
         <Route path="/report" element={<ReportIssuePage />} />
         <Route path="/my-complaints" element={<MyComplaintsPage />} />

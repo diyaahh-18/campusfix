@@ -254,7 +254,15 @@ export const AboutPage: React.FC = () => {
       </main>
 
       <footer className="border-t-2 border-[#111111] bg-[#FFDE59] px-4 py-5 text-center text-xs font-extrabold uppercase tracking-wider text-[#111111]">
-        CAMPUSFIX · REPORT. PRIORITIZE. RESOLVE. IMPROVE.
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-4">
+          <span>CAMPUSFIX · REPORT. PRIORITIZE. RESOLVE. IMPROVE.</span>
+          <Link to="/legal/privacy" className="underline">
+            Privacy Policy
+          </Link>
+          <Link to="/legal/terms" className="underline">
+            Terms of Service
+          </Link>
+        </div>
       </footer>
     </div>
   );

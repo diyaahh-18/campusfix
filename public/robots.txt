@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Allow: /about
+Allow: /demo
+Allow: /guest
+Allow: /legal/privacy
+Allow: /legal/terms
+Disallow: /settings
+
+Sitemap: /sitemap.xml
