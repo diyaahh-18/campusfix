@@ -20,7 +20,7 @@ import { Issue, IssueFilters, IssueStatus } from '../types/campusfix';
 import { formatDurationHours } from '../utils/formatters';
 
 export const StaffDashboardPage: React.FC = () => {
-  const { currentUser, issues, updateIssueStatus } = useCampusFix();
+  const { currentUser, issues, updateIssueStatus, loginAsUser } = useCampusFix();
   const activeStaff =
     currentUser?.role === 'staff'
       ? currentUser
@@ -75,19 +75,29 @@ export const StaffDashboardPage: React.FC = () => {
   if (currentUser && currentUser.role !== 'staff' && currentUser.role !== 'admin') {
     return (
       <AppLayout title="Maintenance Staff Queue">
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-6 text-sm text-amber-900">
-          <p className="font-bold">Maintenance Staff Role Required</p>
-          <p className="mt-1">
-            You are currently viewing as <strong>{currentUser.name}</strong> ({currentUser.role}).
-            Switch to a Maintenance Staff account on the Demo Access page to manage department
-            work queues.
+        <div className="brutal-card-static bg-[#FFDE59] p-6 text-sm text-[#111111]">
+          <p className="font-display text-base font-extrabold uppercase">
+            Switch to Maintenance Staff View
           </p>
-          <Link
-            to="/login"
-            className="mt-3 inline-block rounded-lg bg-navy-900 px-4 py-2 text-xs font-semibold text-white"
-          >
-            Switch Demo Role →
-          </Link>
+          <p className="mt-1 font-medium">
+            You are currently previewing as <strong>{currentUser.name}</strong> ({currentUser.role}).
+            Switch directly to a Maintenance Staff demo account to manage department work queues.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2.5">
+            <button
+              type="button"
+              onClick={() => loginAsUser('usr-staff-elec')}
+              className="brutal-btn bg-[#7ED957] px-4 py-2 text-xs font-extrabold uppercase text-[#111111]"
+            >
+              1-Click Switch to Electrical Staff
+            </button>
+            <Link
+              to="/demo"
+              className="brutal-btn bg-white px-4 py-2 text-xs font-extrabold uppercase text-[#111111]"
+            >
+              All Guest / Demo Accounts
+            </Link>
+          </div>
         </div>
       </AppLayout>
     );

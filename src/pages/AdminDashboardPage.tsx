@@ -26,7 +26,7 @@ import { IssueFilters } from '../types/campusfix';
 import { formatDurationHours } from '../utils/formatters';
 
 export const AdminDashboardPage: React.FC = () => {
-  const { currentUser, issues } = useCampusFix();
+  const { currentUser, issues, loginAsUser } = useCampusFix();
   const [filters, setFilters] = useState<IssueFilters>(DEFAULT_FILTERS);
 
   const metrics = useMemo(() => computeDashboardMetrics(issues), [issues]);
@@ -44,19 +44,30 @@ export const AdminDashboardPage: React.FC = () => {
   if (currentUser && currentUser.role !== 'admin') {
     return (
       <AppLayout title="Campus Administrator Console">
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-6 text-sm text-amber-900">
-          <p className="font-bold">Administrator Role Required</p>
-          <p className="mt-1">
-            You are currently signed in as <strong>{currentUser.name}</strong> ({currentUser.role}).
-            Switch to the Campus Administrator persona in Demo Access to manage campus-wide
-            complaints, assignments, and priority overrides.
+        <div className="brutal-card-static bg-[#FFDE59] p-6 text-sm text-[#111111]">
+          <p className="font-display text-base font-extrabold uppercase">
+            Switch to Admin View
           </p>
-          <Link
-            to="/login"
-            className="mt-3 inline-block rounded-lg bg-navy-900 px-4 py-2 text-xs font-semibold text-white"
-          >
-            Switch to Admin Persona →
-          </Link>
+          <p className="mt-1 font-medium">
+            You are currently previewing as <strong>{currentUser.name}</strong> ({currentUser.role}).
+            Switch directly to the Campus Administrator demo account to manage assignments and
+            priority overrides.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2.5">
+            <button
+              type="button"
+              onClick={() => loginAsUser('usr-admin-1')}
+              className="brutal-btn bg-[#7ED957] px-4 py-2 text-xs font-extrabold uppercase text-[#111111]"
+            >
+              1-Click Switch to Admin Account
+            </button>
+            <Link
+              to="/demo"
+              className="brutal-btn bg-white px-4 py-2 text-xs font-extrabold uppercase text-[#111111]"
+            >
+              All Guest / Demo Accounts
+            </Link>
+          </div>
         </div>
       </AppLayout>
     );

@@ -60,6 +60,8 @@ const AppRoutes: React.FC = () => {
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/about" element={<AboutPage />} />
+        <Route path="/demo" element={<LoginPage />} />
+        <Route path="/guest" element={<LoginPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/student" element={<StudentDashboardPage />} />
         <Route path="/report" element={<ReportIssuePage />} />

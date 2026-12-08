@@ -38,8 +38,8 @@ src/
 │   └── analyticsEngine.ts    # Dynamic KPIs, department workload, daily trends, and recurring hotspots
 ├── hooks/
 │   └── useDebounce.ts        # Debounced search and duplicate-check hooks
-├── pages/              # Landing (/), About (/about), Sign In (/login), Student (/student), Report (/report),
-│                       # My Complaints (/my-complaints), Detail (/issues/:id), Staff (/staff),
+├── pages/              # Landing (/), About (/about), Guest/Demo (/demo, /guest, /login), Student (/student),
+│                       # Report (/report), My Complaints (/my-complaints), Detail (/issues/:id), Staff (/staff),
 │                       # Admin (/admin), Analytics (/analytics - lazy-loaded), Settings (/settings)
 ├── services/
 │   ├── authService.ts        # Email/password Sign In & Sign Up (Supabase Auth or local SHA-256 fallback)
@@ -122,7 +122,14 @@ npm run build    # Type-checks and builds production bundle into dist/
 
 ---
 
-## 7. Security, Reliability & Accessibility Highlights
+## 7. Guest / Demo Access & Synthetic Dataset (No Login Required)
+
+CampusFix is designed to work **immediately with zero login or signup wall**:
+- **Open Guest & Demo Account Switcher (`/demo`, `/guest`, or `/login`):** 1-click access to **Continue as Guest**, **Student** (`Aarav Mehta`), **Faculty** (`Dr. Priya Nair`), **7 Maintenance Staff** department leads, and **Campus Administrator** (`Vikram Rao`).
+- **Direct Open Routes:** `/`, `/about`, `/report`, `/student`, `/staff`, `/admin`, `/analytics`, `/issues/:id`, and `/settings` are directly accessible without mandatory authentication.
+- **Synthetic Seed Data (`src/data/seedData.ts`):** Pre-populated with 18 realistic campus complaints across 12 buildings, 7 categories, and all lifecycle statuses—all priority scores and explanations are computed dynamically through `calculatePriority()`. Data persists locally in browser `localStorage` (with optional Supabase PostgreSQL support via `supabase/schema.sql`).
+
+## 8. Security, Reliability & Accessibility Highlights
 
 - **Error Boundary & Async Timeouts:** Global React `ErrorBoundary` catches render failures cleanly; `withTimeout` guards network auth calls against indefinite hangs.
 - **Sanitization & Upload Validation:** Strips HTML tags/control chars/`javascript:` schemes (`sanitizeText`), enforces `isSafeImageUrl` (only `data:image/(jpeg|png|webp);base64,...` or `https://`), and limits attachments to `2 MB`.

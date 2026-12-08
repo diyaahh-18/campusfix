@@ -58,10 +58,10 @@ export const AboutPage: React.FC = () => {
               Report an Issue <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              to="/login"
+              to="/demo"
               className="brutal-btn inline-flex items-center gap-2 bg-[#FFDE59] px-5 py-3 font-display text-xs font-extrabold uppercase text-[#111111]"
             >
-              Sign In / Create Account
+              Guest / Demo Accounts
             </Link>
             <Link
               to="/analytics"

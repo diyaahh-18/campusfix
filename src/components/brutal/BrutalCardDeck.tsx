@@ -75,10 +75,10 @@ export const BrutalCardDeck: React.FC = () => {
           </h2>
           <div className="flex items-center gap-2">
             <Link
-              to="/login"
+              to="/demo"
               className="brutal-btn inline-flex items-center gap-1.5 bg-[#FFDE59] px-3 py-1.5 text-xs font-extrabold uppercase"
             >
-              <GraduationCap className="h-4 w-4" /> Switch Demo Role
+              <GraduationCap className="h-4 w-4" /> Guest / Demo Accounts
             </Link>
             <Link
               to="/staff"

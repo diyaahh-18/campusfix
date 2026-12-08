@@ -82,7 +82,7 @@ export const AppLayout: React.FC<{ title: string; subtitle?: string; children: R
   const visibleNav = NAV_ITEMS.filter((item) => item.roles.includes(role));
 
   const handleSwitchDemo = () => {
-    navigate('/login');
+    navigate('/demo');
   };
 
   const handleLogout = () => {
@@ -183,10 +183,10 @@ export const AppLayout: React.FC<{ title: string; subtitle?: string; children: R
           </div>
         ) : (
           <Link
-            to="/login"
+            to="/demo"
             className="brutal-btn block w-full bg-[#FFDE59] px-3 py-2 text-center text-xs font-extrabold uppercase text-[#111111]"
           >
-            Sign In / Register
+            Guest / Demo Accounts
           </Link>
         )}
       </div>
@@ -235,10 +235,10 @@ export const AppLayout: React.FC<{ title: string; subtitle?: string; children: R
                 </span>
               )}
               <Link
-                to="/login"
+                to="/demo"
                 className="brutal-btn bg-white px-3 py-1.5 text-xs font-extrabold uppercase text-[#111111]"
               >
-                {currentUser ? `${currentUser.name.split(' ')[0]} (${currentUser.role})` : 'Sign In'}
+                {currentUser ? `${currentUser.name.split(' ')[0]} (${currentUser.role})` : 'Guest / Demo'}
               </Link>
               <Link
                 to="/report"
